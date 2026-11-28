@@ -1,0 +1,57 @@
+---
+import { links } from '../lib/links';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap row">
+    <p class="muted">
+      Undertalk is free and open source under the MIT licence. Your meetings stay on your computer.
+    </p>
+    <nav aria-label="Footer">
+      <a href={links.download}>Download</a>
+      <a href={links.github}>GitHub</a>
+      <a href={links.releases}>Releases</a>
+    </nav>
+    <p class="muted small">© {year} Undertalk</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    margin-top: 96px;
+    padding: 40px 0;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    align-items: baseline;
+  }
+
+  .row p {
+    margin: 0;
+  }
+
+  nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--ink);
+  }
+
+  .small {
+    font-size: 0.85rem;
+    margin-left: auto;
+  }
+</style>

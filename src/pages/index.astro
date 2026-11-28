@@ -1,0 +1,298 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../lib/links';
+
+const title = 'Undertalk: private AI meeting notes on your computer';
+const description =
+  'Record any call, transcribe it on your machine and see who said what. Free, open source, no bot, no cloud. Linux, macOS and Windows.';
+
+// Illustration of the live transcript (sample text, not a real meeting).
+const lines = [
+  { who: 'Ana', voice: 1, text: 'Can we ship the pricing page before Friday?' },
+  { who: 'Ben', voice: 2, text: 'Yes, if design signs off on the table today.' },
+  { who: 'You', voice: 3, text: 'I will send them the draft after this call.' },
+];
+---
+
+<Base title={title} description={description}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Local-first meeting notes</p>
+        <h1>Meeting notes that never leave your computer.</h1>
+        <p class="lead">
+          Undertalk records both sides of any call, transcribes it on your machine and tells you who said
+          what. Then it writes the summary with the AI model you choose.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={links.download}>Download</a>
+          <a class="btn" href={links.github}>View on GitHub</a>
+        </div>
+        <p class="fine muted">Free and open source · MIT · No account · No bot joins your call</p>
+      </div>
+
+      <figure class="transcript" aria-label="Example of a live transcript with speaker names">
+        <figcaption><span class="live" aria-hidden="true"></span> Live transcript</figcaption>
+        <ol>
+          {
+            lines.map((l) => (
+              <li>
+                <span class={`who v${l.voice}`}>{l.who}</span>
+                <span>{l.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="stays">Audio stays on this computer</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="works">
+    <div class="wrap">
+      <p class="muted">
+        Works with Zoom, Google Meet, Microsoft Teams, Discord and anything that plays sound.
+      </p>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Type your notes</h3>
+          <p class="muted">Write as little or as much as you like during the call.</p>
+        </li>
+        <li>
+          <h3>Record the call</h3>
+          <p class="muted">Your microphone and your computer's sound, as two separate channels.</p>
+        </li>
+        <li>
+          <h3>Get notes that know who spoke</h3>
+          <p class="muted">An overview, key points, decisions and action items with owners and dates.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="wrap">
+      <h2>Built for real calls</h2>
+      <div class="cards">
+        <article>
+          <h3>Knows who spoke</h3>
+          <p class="muted">Voice prints, names read from the call itself, and voices remembered across meetings.</p>
+        </article>
+        <article>
+          <h3>Your notes, enhanced</h3>
+          <p class="muted">Templates turn your notes and the transcript into a clear summary.</p>
+        </article>
+        <article>
+          <h3>Ask anything</h3>
+          <p class="muted">Ask AI across every meeting. Answers cite the meeting they came from.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="section privacy">
+    <div class="wrap">
+      <h2>Audio never leaves your computer.</h2>
+      <p class="lead">
+        Only text goes to the AI server you configure. With a local model like Ollama, nothing leaves at
+        all.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 72px 0 48px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--private);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--private);
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 38rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 16px;
+  }
+
+  .fine {
+    font-size: 0.9rem;
+  }
+
+  .transcript {
+    margin: 0;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .transcript figcaption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .live {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--live);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .transcript ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .transcript li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 12px;
+  }
+
+  .who {
+    font-weight: 600;
+  }
+
+  .v1 {
+    color: var(--voice-1);
+  }
+
+  .v2 {
+    color: var(--voice-2);
+  }
+
+  .v3 {
+    color: var(--voice-3);
+  }
+
+  .stays {
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--private);
+  }
+
+  .works {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+    text-align: center;
+  }
+
+  .works p {
+    margin: 0;
+  }
+
+  .section {
+    padding: 80px 0 0;
+  }
+
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 32px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .steps li {
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .cards article {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .privacy .wrap {
+    padding: 56px var(--gutter);
+    background: var(--brand-soft);
+    border-radius: var(--radius);
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .steps,
+    .cards {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      padding-top: 40px;
+    }
+  }
+</style>

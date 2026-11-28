@@ -1,0 +1,61 @@
+/* Undertalk design tokens. One place for light and dark.
+   Palette and roles come from the site plan ("a calm room at night"). */
+
+:root {
+  color-scheme: light;
+
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #17151f;
+  --muted: #5e5a6b;
+  --line: #e7e3ec;
+  --brand: #5b45c9;
+  --brand-ink: #ffffff;
+  --brand-soft: #eeeafd;
+  --live: #e8952a;
+  --private: #2e8b62;
+
+  /* One colour per speaker, as in the app. */
+  --voice-1: #7c6af0;
+  --voice-2: #2ba59b;
+  --voice-3: #e46f5c;
+  --voice-4: #3f8be0;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --radius: 12px;
+  --gutter: 16px;
+  --max: 1120px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0f0e14;
+    --surface: #1a1824;
+    --ink: #f3f1f8;
+    --muted: #a7a2b6;
+    --line: #2a2737;
+    --brand: #9c8cff;
+    --brand-ink: #0f0e14;
+    --brand-soft: #241f3d;
+    --live: #f5b85a;
+    --private: #5cc79a;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f0e14;
+  --surface: #1a1824;
+  --ink: #f3f1f8;
+  --muted: #a7a2b6;
+  --line: #2a2737;
+  --brand: #9c8cff;
+  --brand-ink: #0f0e14;
+  --brand-soft: #241f3d;
+  --live: #f5b85a;
+  --private: #5cc79a;
+}

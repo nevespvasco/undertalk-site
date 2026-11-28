@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>.u{stroke:#5b45c9}.w{stroke:#e8952a}@media (prefers-color-scheme:dark){.u{stroke:#9c8cff}.w{stroke:#f5b85a}}</style>
+  <path class="u" d="M18 10v20a14 14 0 0 0 28 0V10" fill="none" stroke-width="7" stroke-linecap="round"/>
+  <path class="w" d="M12 54c4-5 8-5 12 0s8 5 12 0 8-5 12 0 6 3 8 1" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
