@@ -1,5 +1,5 @@
 // Site-wide facts and the sample call used by the demos.
-// The sample call is synthetic: fictional people, labelled as such on the page.
+// The sample call is synthetic: fictional people.
 
 export const SITE = {
   name: 'Undertalk',
@@ -58,16 +58,12 @@ export interface Faq {
 
 export const FAQ: Faq[] = [
   {
-    q: 'Is Undertalk really free?',
-    a: 'Yes. It is open source under the MIT licence. There is no account, no subscription and no paid tier.',
-  },
-  {
     q: 'Does my audio leave my computer?',
-    a: 'No. Audio is transcribed in memory on your computer and is not kept. Transcripts, notes and voice prints are stored in a local database file.',
+    a: 'No. Your calls are turned into text on your computer and the audio is not kept.',
   },
   {
     q: 'What does leave my computer?',
-    a: 'Only text you ask the AI to work on (for summaries and answers), and only to the AI server you configure. With a local model such as Ollama, nothing leaves at all. The app also checks GitHub for new versions.',
+    a: 'Only the text you ask the AI to work on, and only to the AI you choose. With a local AI, nothing leaves at all.',
   },
   {
     q: 'Does a bot join my meeting?',
@@ -79,14 +75,10 @@ export const FAQ: Faq[] = [
   },
   {
     q: 'Which AI models can I use?',
-    a: 'Any server that speaks the OpenAI API: Ollama or LM Studio on your own computer, or a hosted service if you prefer. Undertalk does not ship a model.',
+    a: 'Use a free AI that runs on your own computer, like Ollama, or a service you already trust. You decide.',
   },
   {
     q: 'Does it work offline?',
-    a: 'Recording, transcription and speaker recognition work offline. Summaries and answers need an AI server, which can run on the same computer.',
-  },
-  {
-    q: 'Which systems does it run on?',
-    a: 'Linux (.AppImage and .deb), macOS (.dmg for Apple silicon and Intel) and Windows (installer or portable). The installers are not signed yet, so macOS and Windows ask you to confirm the first start.',
+    a: 'Yes. Recording, transcripts and names all work offline. Summaries work offline too with a local AI.',
   },
 ];

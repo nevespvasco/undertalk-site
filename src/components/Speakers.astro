@@ -61,8 +61,7 @@ const timeline = CALL.map((l) => {
   </ol>
 
   <figcaption>
-    <span data-stat-out aria-live="polite">Four voices told apart, no names typed.</span>
-    <span class="muted">Sample call with fictional people.</span>
+    <span data-stat-out aria-live="polite"></span>
   </figcaption>
 </figure>
 
@@ -230,6 +229,10 @@ const timeline = CALL.map((l) => {
   [data-focus='daniel'] .when i[data-who='daniel'],
   [data-focus='priya'] .when i[data-who='priya'] {
     opacity: 1;
+  }
+
+  figcaption:has(span:empty) {
+    display: none;
   }
 
   figcaption {

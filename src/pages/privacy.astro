@@ -7,24 +7,20 @@ import { links } from '../lib/links';
 const toc = [
   ['at-a-glance', 'At a glance'],
   ['audio', 'Audio'],
-  ['stored', 'What is stored'],
   ['ai', 'The AI server'],
   ['network', 'Every connection'],
   ['not-claimed', 'What we do not claim'],
-  ['consent', 'Recording other people'],
+  ['consent', 'Recording people'],
   ['site', 'This website'],
 ];
 ---
 
 <Base
   title="Privacy: what stays on your computer and what leaves | Undertalk"
-  description="How Undertalk handles audio, transcripts and voice prints: transcribed on your computer, stored in a local file, and text sent only to the AI server you choose."
+  description="What stays on your computer and what leaves: your audio is never kept, your notes stay with you, and text goes only to the AI you choose."
 >
-  <PageHead title="What stays on your computer, and the little that leaves.">
-    <p>
-      Written for the person who has to decide whether Undertalk is safe to use with clients. Each statement links to the
-      code or document that shows it, so you can check it yourself or hand it to whoever reviews your tools.
-    </p>
+  <PageHead title="What stays, and what leaves.">
+    <p>Linked to the code wherever you can check it.</p>
   </PageHead>
 
   <div class="wrap reading">
@@ -39,82 +35,40 @@ const toc = [
 
       <h2 id="audio">Audio</h2>
       <p>
-        <strong>Audio is never stored.</strong> It is transcribed in memory, on your computer, by an open speech model
-        (sherpa-onnx). No audio is sent anywhere.
-      </p>
-      <p>
-        While a recording runs, its raw audio is parked in a private temporary file so the speaker double-check can listen
-        again after you press Stop. The file is deleted as soon as that finishes, and leftovers from a crash are removed
-        at the next start. Turn the double-check off and nothing is written at all.
-        <a href={links.readmePrivacy} rel="noopener">Source</a>.
+        <strong>Audio is never kept.</strong> It is turned into text on your computer, then deleted.
+        <a href={links.readmePrivacy} rel="noopener">Check it</a>
       </p>
 
-      <h2 id="stored">What is stored, and where</h2>
+      <h2 id="ai">The AI server</h2>
       <ul>
-        <li>Transcripts, your notes, summaries and action items: a SQLite database file on your own disk.</li>
-        <li>Voice prints: numeric fingerprints in the same file. Only voices you choose to remember become profiles.</li>
-        <li>API keys for the AI server or services: kept on this computer, never shown in the interface or included in exports.</li>
+        <li><strong>Local model:</strong> nothing about your meetings leaves the computer.</li>
+        <li><strong>Hosted model:</strong> only the text a task needs goes to that provider. Never audio.</li>
+        <li>Folders you mark private are only read by a local AI.</li>
       </ul>
 
-      <h2 id="ai">The AI server is your choice</h2>
-      <p>
-        Summaries, answers and suggestions need a language model, and Undertalk does not ship one. You point it at a
-        server: Ollama or LM Studio on your own computer, or a hosted service you trust.
-      </p>
-      <ul>
-        <li><strong>With a local model</strong>, nothing about your meetings leaves the computer.</li>
-        <li>
-          <strong>With a hosted model</strong>, the text needed for the task (transcript excerpts and your notes) goes to
-          that provider, under that provider’s terms. Audio never does.
-        </li>
-        <li>Folders and sources you mark private can only ever be read by an AI on this computer.</li>
-        <li>The meeting assistant uses a local AI server unless you allow another one.</li>
-        <li>
-          Reading names from the meeting window happens locally. Only the optional vision fallback sends a picture of the
-          window, and only to the AI server you configured.
-        </li>
-      </ul>
-
-      <h2 id="network">Every connection the app makes</h2>
+      <h2 id="network">Every connection</h2>
       <table>
         <thead><tr><th scope="col">Connection</th><th scope="col">When</th></tr></thead>
         <tbody>
-          <tr><td>The AI server you configured</td><td>When it summarises, answers or suggests</td></tr>
-          <tr><td>GitHub Releases</td><td>To check for a newer version</td></tr>
-          <tr><td>Google Calendar, Notion, Linear, webhooks</td><td>Only if you connect them</td></tr>
-          <tr><td>Speech model download</td><td>Once, when you pick a model in Settings</td></tr>
+          <tr><td>Your AI server</td><td>When it summarises or answers</td></tr>
+          <tr><td>GitHub</td><td>To check for updates</td></tr>
+          <tr><td>Calendar, Notion, Linear</td><td>Only if you connect them</td></tr>
+          <tr><td>Downloading a speech model</td><td>Once, when you set it up</td></tr>
         </tbody>
       </table>
-      <p>
-        The app’s own server listens on 127.0.0.1 only, needs a new token every launch and refuses requests from other
-        hosts and origins. <a href={links.srcHttp} rel="noopener">See the code</a>.
-      </p>
 
       <h2 id="not-claimed">What we do not claim</h2>
       <ul>
-        <li>
-          <strong>No encryption at rest.</strong> The optional app lock is a lock screen, not encryption of the files on
-          disk. Use your system’s disk encryption (FileVault, BitLocker or LUKS).
-        </li>
-        <li>
-          <strong>No certification.</strong> Undertalk has not been audited for GDPR, HIPAA or any other standard. It makes
-          compliance easier to reason about because data stays with you, but the decision is yours.
-        </li>
-        <li><strong>Not legal advice.</strong> Nothing on this site is.</li>
+        <li><strong>No encryption at rest.</strong> Use your system’s disk encryption.</li>
+        <li><strong>No certification.</strong> Not audited for GDPR, HIPAA or similar.</li>
+        <li><strong>Not legal advice.</strong></li>
       </ul>
 
-      <h2 id="consent">Recording other people</h2>
-      <p>
-        Undertalk does not announce itself in the call, because nothing joins the call. That makes telling people your
-        responsibility: say that you take notes before you record, and follow the recording rules where you and they are.
-      </p>
+      <h2 id="consent">Recording people</h2>
+      <p>Nothing joins the call, so telling people is up to you. Follow your local recording laws.</p>
 
       <h2 id="site">This website</h2>
-      <p>
-        This website uses no cookies, no analytics and no third-party fonts or scripts. It is a static site hosted on
-        Vercel, which keeps standard server logs to deliver and protect it. Details are on the
-        <a href="/legal">legal page</a>.
-      </p>
+      <p>No cookies and no analytics. See the <a href="/legal">legal page</a>.</p>
     </article>
   </div>
 </Base>

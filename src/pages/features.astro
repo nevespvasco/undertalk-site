@@ -19,81 +19,80 @@ interface Group {
 const groups: Group[] = [
   {
     id: 'capture',
-    title: 'Capture the call',
-    lead: 'Both sides, from any app, without joining the meeting.',
+    title: 'Capture',
+    lead: 'Both sides of any call, without joining it.',
     items: [
-      { name: 'Two channels', text: 'Your microphone as Me and the computer’s sound as Them, kept apart from start to finish, with live levels, pause and echo removal.' },
-      { name: 'Live transcript', text: 'Text appears while people speak. An optional streaming model shows draft words first and replaces them with the final text.' },
-      { name: 'Meetings found for you', text: 'Notices Zoom, Teams, Meet, Slack or Discord using the microphone, matches the calendar event, and asks, records on its own, or stays quiet: your choice. It stops when the call ends.' },
-      { name: 'Floating recorder', text: 'While Undertalk is minimised, a small always-on-top recorder shows the timer and level. Click it to read the live transcript with names.' },
-      { name: 'In person and from files', text: 'Record the room with the microphone only, or import a recording you already have.' },
+      { name: 'Both sides of the call', text: 'You and everyone else, heard clearly.' },
+      { name: 'Live transcript', text: 'Words appear while people speak.' },
+      { name: 'Meetings found for you', text: 'Notices when a call starts and can record it for you.' },
+      { name: 'Floating recorder', text: 'A small recorder stays on top while you work.' },
+      { name: 'In person and from files', text: 'Record the room, or import a recording.' },
     ],
   },
   {
     id: 'speakers',
-    title: 'Know who spoke',
-    lead: 'Names on every line, remembered between meetings.',
+    title: 'Speakers',
+    lead: 'A name on every line.',
     items: [
-      { name: 'Voice prints', text: 'Each utterance gets a voice print. Voices are grouped live into Speaker 1, 2, 3, and one click names them, with suggestions from the attendee list.' },
-      { name: 'Voices remembered', text: 'Choose to remember a voice and Undertalk recognises that person in later meetings. Only voices you choose become profiles.' },
-      { name: 'Double-check after Stop', text: 'When the call ends, it listens again for pitch and timbre, moves misjudged lines, splits two people it merged and rejoins one it split.' },
-      { name: 'Names from the call', text: 'On Google Meet, Teams, Zoom or Discord it can read who is on the call and who is speaking from the meeting window.', note: 'Early support: not yet checked on every real call.' },
-      { name: 'Discord, person by person', text: 'Optional, for Discord servers you run: add your own bot to a voice channel and every person arrives on their own audio stream, so overlapping speech is kept. Nothing ever joins Zoom, Meet or Teams calls.' },
-      { name: 'Speaker analytics', text: 'Talk time, words per minute, turns, questions asked and a timeline of who spoke when.' },
+      { name: 'Who is talking', text: 'Every voice is told apart live. One click gives it a name.' },
+      { name: 'Voices remembered', text: 'Recognised in your next meeting. Only the ones you choose.' },
+      { name: 'Even better after the call', text: 'When you stop, it double-checks who said what.' },
+      { name: 'Names from the call', text: 'Reads names from Meet, Teams, Zoom or Discord.', note: 'Early support.' },
+      { name: 'Discord, person by person', text: 'On your own Discord server, hear every person separately, even when they talk over each other.' },
+      { name: 'Who talked most', text: 'Talk time, pace and questions asked, for each person.' },
     ],
   },
   {
     id: 'notes',
-    title: 'Notes worth sending',
-    lead: 'From your notes and the transcript to a record you can act on.',
+    title: 'Notes',
+    lead: 'From the call to something you can send.',
     items: [
-      { name: 'Summaries from templates', text: 'An overview, key points, decisions and next steps, shaped by templates so every client file looks the same.' },
-      { name: 'Action items', text: 'Found automatically, each with an owner and, when someone said one, a due date. Tick them off, edit them, or send them to Linear.' },
-      { name: 'Decisions and promises', text: 'Each one is a suggestion that shows the exact words it rests on, checked against the transcript in code. What cannot be proved is dropped.' },
-      { name: 'Briefs and reviews', text: 'A brief before each meeting and a review of the week, built only from facts you already have, each line opening its source.' },
+      { name: 'Summaries from templates', text: 'Overview, key points, decisions, next steps.' },
+      { name: 'Action items', text: 'Owners and due dates. Send them to Linear.' },
+      { name: 'Decisions and promises', text: 'Each one shows the exact words it came from.' },
+      { name: 'Briefs and reviews', text: 'A brief before each meeting, a review each week.' },
     ],
   },
   {
     id: 'ask',
-    title: 'Ask and find',
-    lead: 'Everything ever said in your meetings, one question away.',
+    title: 'Ask and search',
+    lead: 'Everything ever said, one question away.',
     items: [
-      { name: 'Ask across meetings', text: 'Questions in plain words across all meetings and notes, answered with numbered citations that open the line they came from.' },
-      { name: 'Search with Ctrl K', text: 'One box over meetings, transcript lines, topics, people, glossary, tags and action items. “Who said it” finds the quote, the person and the moment.' },
-      { name: 'Topics and glossary', text: 'Subjects are pulled out of each meeting and reused, so meetings connect on a topic map. Jargon is collected and underlined with its definition.' },
-      { name: 'People', text: 'Everyone who spoke or was invited, with their quotes, meetings, topics, talk time and the action items they own.' },
+      { name: 'Ask across meetings', text: 'Plain questions, answers with sources.' },
+      { name: 'Instant search', text: 'Find the quote, the person and the moment it was said.' },
+      { name: 'Topics and glossary', text: 'Meetings connect by topic. Jargon is explained.' },
+      { name: 'People', text: 'Quotes, meetings and to-dos for each person.' },
     ],
   },
   {
     id: 'live',
-    title: 'Help during the call',
-    lead: 'Optional, off by default, and visible like any window.',
+    title: 'During the call',
+    lead: 'Optional and off by default.',
     items: [
-      { name: 'Meeting assistant', text: 'Notices questions from the other side and drafts a short suggestion from your briefing notes, marking anything your material does not support.' },
-      { name: 'Teleprompter', text: 'Shows the suggestion in its own window, scrolling with your voice or at a steady speed.' },
+      { name: 'Meeting assistant', text: 'Drafts answers from your own briefing notes.' },
+      { name: 'Teleprompter', text: 'Shows the draft in its own window.' },
     ],
   },
   {
     id: 'connect',
-    title: 'Fits your tools',
-    lead: 'Read from your calendar and files; write to where your work lives.',
+    title: 'Integrations',
+    lead: 'Fits the tools you already use.',
     items: [
-      { name: 'Calendar', text: 'Google Calendar (read-only) or any iCal feed, with a week view and per-meeting choices to record or just remind.' },
-      { name: 'Notes and files', text: 'Reads an Obsidian vault or any folder of Markdown, text and PDF files in place, and never writes to them.' },
-      { name: 'Notion, Linear, webhooks', text: 'Import and export with Notion and Obsidian, send action items to Linear, and post to signed webhooks.' },
-      { name: 'Export', text: 'Markdown, PDF and the other formats you are likely to need.' },
-      { name: 'MCP server', text: 'A read-only server so your own AI tools can ask your meetings questions.' },
+      { name: 'Calendar', text: 'Google Calendar or any iCal feed.' },
+      { name: 'Notes and files', text: 'Reads Obsidian and folders. Never writes to them.' },
+      { name: 'Notion and Linear', text: 'Send notes and to-dos where your team works.' },
+      { name: 'Export', text: 'Markdown, PDF and more.' },
     ],
   },
   {
     id: 'safety',
-    title: 'Built to be trusted',
-    lead: 'Small decisions that keep your data where it is.',
+    title: 'Trust',
+    lead: 'Your data stays where it is.',
     items: [
-      { name: 'Local by design', text: 'Transcription and speaker recognition run on your computer. The app’s server listens on 127.0.0.1 only and needs a new token every launch.' },
-      { name: 'Your choice of AI', text: 'Ollama, LM Studio or any OpenAI-compatible server. Folders marked private may only ever be read by an AI on this computer.' },
-      { name: 'App lock', text: 'An optional passphrase locks the app on start and after idle time.', note: 'A lock screen, not disk encryption: use your system’s disk encryption for that.' },
-      { name: 'English and Portuguese', text: 'The whole interface in English or European Portuguese.' },
+      { name: 'Private by design', text: 'Your calls, notes and voices stay on your computer.' },
+      { name: 'Your choice of AI', text: 'A free AI on your own computer, or a service you trust.' },
+      { name: 'App lock', text: 'A passphrase on start and after idle.', note: 'A lock screen, not disk encryption.' },
+      { name: 'English and Portuguese', text: 'The whole app in both languages.' },
     ],
   },
 ];
@@ -103,11 +102,8 @@ const groups: Group[] = [
   title="Features: recording, speaker names, notes and search | Undertalk"
   description="Everything Undertalk does: two-channel call recording, on-device transcription, speaker recognition, summaries with action items, search across meetings, and integrations."
 >
-  <PageHead title="Everything Undertalk does, in plain words.">
-    <p>
-      One app from the first word of the call to the note you send afterwards. Every feature below runs on your computer,
-      except the AI server, which you choose.
-    </p>
+  <PageHead title="Everything Undertalk does.">
+    <p>All of it on your computer.</p>
   </PageHead>
 
   <div class="wrap reading">
@@ -138,11 +134,6 @@ const groups: Group[] = [
           </section>
         ))
       }
-      <p class="src">
-        The full feature list, with links to each design document, is in the <a href={links.readmeFeatures} rel="noopener"
-          >project README</a
-        >.
-      </p>
       <div class="cta">
         <DownloadKey />
         <a class="btn" href="/privacy">How your data is handled</a>

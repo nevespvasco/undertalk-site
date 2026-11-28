@@ -66,16 +66,8 @@ const systems: System[] = [
 >
   <PageHead title="Download Undertalk">
     <p>
-      Free for Linux, macOS and Windows. No account, nothing to sign up for.
-      {
-        latest ? (
-          <>
-            Latest version <strong>{latest.tag}</strong>, released {formatDate(latest.date)}.
-          </>
-        ) : (
-          <>The latest installers are on the releases page.</>
-        )
-      }
+      Free for Linux, macOS and Windows.
+      {latest && <span class="muted">Version {latest.tag} · {formatDate(latest.date)}</span>}
     </p>
   </PageHead>
 

@@ -5,26 +5,26 @@ import { links } from '../lib/links';
 
 const rows = [
   {
-    what: 'Audio of the call',
-    where: 'Transcribed in memory on your computer, then not kept.',
+    what: 'The audio of your call',
+    where: 'Turned into text on your computer, then thrown away.',
     state: 'stays',
     proof: links.readmePrivacy,
   },
   {
-    what: 'Transcript, notes and voice prints',
-    where: 'A database file on your own disk.',
+    what: 'Transcripts, notes and voices',
+    where: 'Saved on your own computer, and nowhere else.',
     state: 'stays',
     proof: links.readmePrivacy,
   },
   {
-    what: 'The app’s own server',
-    where: 'Listens on 127.0.0.1 only, with a new token every launch.',
+    what: 'Your accounts and keys',
+    where: 'Kept on this computer, never shared or exported.',
     state: 'stays',
-    proof: links.srcHttp,
+    proof: links.readmePrivacy,
   },
   {
     what: 'Text for summaries and answers',
-    where: 'Sent only to the AI server you choose. With a local model, nowhere.',
+    where: 'Goes only to the AI you choose. With a local one, nowhere.',
     state: 'choice',
     proof: links.readmeQuickStart,
   },

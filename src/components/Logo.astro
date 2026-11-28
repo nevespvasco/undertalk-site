@@ -6,11 +6,11 @@ interface Props {
   size?: number;
   wordmark?: boolean;
 }
-const { size = 30, wordmark = true } = Astro.props;
+const { size = 26, wordmark = true } = Astro.props;
 ---
 
 <span class="logo">
-  <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" focusable="false">
+  <svg viewBox="3 3 26 26" width={size} height={size} aria-hidden="true" focusable="false">
     <path d="M5.5 5v11a10.5 10.5 0 0 0 21 0V5" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"
     ></path>
     <path d="M11 5v11a5 5 0 0 0 10 0V5" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"></path>
@@ -23,7 +23,8 @@ const { size = 30, wordmark = true } = Astro.props;
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
+    line-height: 1;
   }
 
   svg {
@@ -38,5 +39,7 @@ const { size = 30, wordmark = true } = Astro.props;
     letter-spacing: -0.04em;
     color: var(--ink);
     line-height: 1;
+    /* Lowercase sits low in its box; lift it to the mark's optical centre. */
+    padding-bottom: 2px;
   }
 </style>

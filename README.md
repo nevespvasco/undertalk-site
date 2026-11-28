@@ -1,23 +1,53 @@
 # Undertalk website
 
-Promotional site for **Undertalk** (the local-first AI meeting notepad, formerly WhisperBrain).
-Private repository. Static site built with [Astro](https://astro.build), deployed on Vercel.
+The marketing site for **Undertalk**, the private AI notepad for meetings (formerly WhisperBrain).
+It records your calls, knows who said what, and turns them into notes, decisions and to-dos, all on your own computer.
 
-The full plan (name, colours, pages, copy, SEO, roadmap) lives in the plan doc:
-https://claude.ai/artifact/2uhfzfyokSBssYhFRKnVX1
+- Live: https://undertalk-site.vercel.app (moves to undertalk.app once the domain is set up)
+- Private repository. A push to `main` deploys to Vercel automatically.
 
-## Commands
+## The brand in one minute
 
-| Command           | What it does                         |
-| ----------------- | ------------------------------------ |
-| `npm install`     | Install dependencies                 |
-| `npm run dev`     | Dev server at `localhost:4321`       |
-| `npm run build`   | Build the static site into `./dist/` |
-| `npm run preview` | Preview the build locally            |
+- **Look:** silver ground, near-black type, black pill buttons, lots of space.
+- **One colour:** the app's violet, used only as the light of a voice (the listening ring, live states, focus).
+- **Logo:** two nested sound arcs that form a "U" around a violet point, next to the `undertalk` wordmark.
+- **Type:** Mona Sans for everything, Geist Mono for timestamps.
+- **Voice:** short, calm and honest. Say what people can do, not how it is built. No invented numbers, logos or testimonials.
 
-## Where things are
+The full design system is in [DESIGN.md](DESIGN.md); product facts and what the site may claim are in [PRODUCT.md](PRODUCT.md).
 
-- `src/styles/tokens.css`: colour, font and spacing tokens (light and dark)
-- `src/layouts/Base.astro`: page shell, meta tags, header and footer
-- `src/pages/index.astro`: homepage
-- `src/lib/links.ts`: download and GitHub links (still point at the WhisperBrain repo until the app is renamed)
+## Pages
+
+| Page | What it is for |
+| --- | --- |
+| `/` | The pitch: a live call turning into notes, then the features, privacy, FAQ |
+| `/features` | Everything the app does, one line each |
+| `/privacy` | What stays on the computer and what leaves |
+| `/download` | Installers for Linux, macOS and Windows, read from the latest GitHub release |
+| `/changelog` | Release notes from GitHub |
+| `/legal` | Licence and site privacy |
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local site at `localhost:4321` |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Serve the build locally |
+| `npm test` | Unit tests |
+| `npm run check` | Type check |
+
+## Where to change things
+
+- **Words:** each page in `src/pages/`; the sample call and the FAQ in `src/lib/site.ts`.
+- **Colours, type, spacing:** `src/styles/tokens.css`.
+- **Hero animation:** `src/components/Hero.astro`.
+- **Logo:** `src/components/Logo.astro` and `public/favicon.svg`.
+- **Links to the app repository:** `src/lib/links.ts` (still `nevespvasco/WhisperBrain` until the app is renamed).
+- **Share image:** `public/og.png`, made from `src/pages/og-card.astro`.
+- **Site address:** set `SITE_URL` in Vercel when the domain changes; canonical links, the sitemap and `robots.txt` follow it.

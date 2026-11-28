@@ -73,6 +73,9 @@ const nav = [
   }
 
   .brand {
+    display: flex;
+    align-items: center;
+    height: 40px;
     text-decoration: none;
     width: fit-content;
   }
@@ -161,6 +164,18 @@ const nav = [
   .menu nav a:hover,
   .menu nav a[aria-current='page'] {
     background: var(--panel);
+  }
+
+  /* Small phones: the symbol carries the brand, the bar keeps the action. */
+  @media (max-width: 420px) {
+    .bar {
+      padding-left: 14px;
+      gap: 10px;
+    }
+
+    .brand :global(.word) {
+      display: none;
+    }
   }
 
   @media (max-width: 860px) {
