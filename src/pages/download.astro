@@ -31,7 +31,7 @@ const systems: System[] = [
       { label: '.AppImage', hint: 'Any distribution', asset: d?.linux.appimage },
       { label: '.deb', hint: 'Debian, Ubuntu and friends', asset: d?.linux.deb },
     ],
-    needs: ['PipeWire (pw-record, pw-dump) to record', 'Optional: xclip or wl-clipboard for dictation paste'],
+    needs: ['PipeWire (pw-record, pw-dump) to record'],
     first: 'Make the AppImage executable, or install the .deb with your package manager.',
     ollama: ['curl -fsSL https://ollama.com/install.sh | sh', 'ollama pull llama3.2'],
   },
@@ -88,7 +88,7 @@ const systems: System[] = [
             <div class="choices">
               {s.choices.map((c, i) => (
                 <a
-                  class:list={['key', { 'key-main': i === 0 }]}
+                  class:list={['btn', { 'btn-dark': i === 0 }]}
                   href={c.asset?.url ?? fallback}
                   rel="noopener"
                 >
@@ -141,9 +141,9 @@ const systems: System[] = [
   }
 
   .system {
-    background: var(--paper);
-    border: 1px solid var(--crease);
-    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
     padding: clamp(20px, 2.6vw, 30px);
     display: grid;
     align-content: start;
@@ -152,8 +152,8 @@ const systems: System[] = [
   }
 
   .system:target {
-    border-color: var(--violet);
-    box-shadow: 0 0 0 4px var(--violet-soft);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 4px var(--panel);
   }
 
   h2 {
@@ -183,7 +183,7 @@ const systems: System[] = [
   }
 
   .c-text small {
-    font-family: var(--font-text);
+    font-family: var(--font);
     font-weight: 400;
     font-size: 0.84rem;
     opacity: 0.85;
@@ -192,10 +192,8 @@ const systems: System[] = [
   .first {
     font-size: 0.95rem;
     color: var(--ink-2);
-    background: var(--paper-fold);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
   }
 
   ul {

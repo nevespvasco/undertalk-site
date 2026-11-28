@@ -1,0 +1,103 @@
+---
+// One feature spotlight: copy on one side, the working demo on the other,
+// set on a soft silver panel like a product shot.
+interface Props {
+  id: string;
+  labelledby: string;
+  reverse?: boolean;
+}
+const { id, labelledby, reverse = false } = Astro.props;
+---
+
+<section {id} class:list={['feature', 'wrap', { reverse }]} aria-labelledby={labelledby}>
+  <div class="copy" data-reveal>
+    <slot />
+  </div>
+  <div class="stage" data-reveal style="--i: 1">
+    <slot name="demo" />
+  </div>
+</section>
+
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: center;
+    padding-block: clamp(56px, 8vw, 104px);
+  }
+
+  .reverse {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .reverse .copy {
+    order: 2;
+  }
+
+  .copy {
+    display: grid;
+    gap: 20px;
+    align-content: center;
+  }
+
+  .copy :global(> p) {
+    font-size: 1.12rem;
+    color: var(--ink-2);
+    max-width: 44ch;
+  }
+
+  .copy :global(ul) {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    max-width: 44ch;
+  }
+
+  .copy :global(li) {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+    align-items: start;
+    color: var(--ink-2);
+  }
+
+  .copy :global(li::before) {
+    content: '';
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    border-radius: 50%;
+    background:
+      center / 12px no-repeat
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'),
+      var(--ink);
+  }
+
+  /* The silver stage the demo sits on. */
+  .stage {
+    position: relative;
+    padding: clamp(20px, 4vw, 48px);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgb(255 255 255 / 0.7), transparent 60%),
+      linear-gradient(180deg, #ececf0, #f3f3f6);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7);
+  }
+
+  @media (max-width: 900px) {
+    .feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reverse {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reverse .copy {
+      order: 0;
+    }
+  }
+</style>

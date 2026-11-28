@@ -10,20 +10,21 @@ interface Props {
 const { compact = false, label = 'Download' } = Astro.props;
 ---
 
-<a class:list={['key', 'key-main', 'dl-key', { compact }]} href="/download" data-dl-key>
-  <Icon name="download" />
+<a class:list={['btn', 'btn-dark', 'dl-key', { compact }]} href="/download" data-dl-key>
   <span data-dl-label>{label}</span>
+  <Icon name="download" />
 </a>
 
 <script>
   const ua = navigator.userAgent;
-  const os = /Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua) && navigator.maxTouchPoints < 2
-    ? { id: 'mac', name: 'macOS' }
-    : /Windows/.test(ua)
-      ? { id: 'windows', name: 'Windows' }
-      : /Linux/.test(ua) && !/Android/.test(ua)
-        ? { id: 'linux', name: 'Linux' }
-        : null;
+  const os =
+    /Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua) && navigator.maxTouchPoints < 2
+      ? { id: 'mac', name: 'macOS' }
+      : /Windows/.test(ua)
+        ? { id: 'windows', name: 'Windows' }
+        : /Linux/.test(ua) && !/Android/.test(ua)
+          ? { id: 'linux', name: 'Linux' }
+          : null;
   if (os) {
     for (const key of document.querySelectorAll<HTMLAnchorElement>('[data-dl-key]')) {
       key.href = `/download#${os.id}`;
@@ -35,8 +36,9 @@ const { compact = false, label = 'Download' } = Astro.props;
 
 <style>
   .compact {
-    min-height: 42px;
-    padding: 0 16px;
-    font-size: 0.96rem;
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 0.92rem;
+    box-shadow: none;
   }
 </style>

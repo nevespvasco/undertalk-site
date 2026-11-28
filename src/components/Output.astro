@@ -30,10 +30,10 @@ const rows = [
   },
 ];
 
-const voids = ['Cloud upload', 'Account', 'Meeting bot', 'Usage tracking'];
+const voids = ['Cloud upload', 'Account', 'A bot in your Zoom, Meet or Teams call', 'Usage tracking'];
 ---
 
-<div class="output" data-reveal>
+<div class="output">
   <table>
     <caption class="sr-only">Where each kind of data goes</caption>
     <thead>
@@ -64,15 +64,14 @@ const voids = ['Cloud upload', 'Account', 'Meeting bot', 'Usage tracking'];
   </table>
 
   <div class="voids">
-    <p>Things Undertalk does not have:</p>
+    <p>Not in Undertalk, by design</p>
     <ul>
       {
         voids.map((v, i) => (
-          <li style={`--i:${i}`}>
-            <s>{v}</s>
-            <span class="stamp" aria-label="void">
-              VOID
-            </span>
+          <li>
+            <span class="x" aria-hidden="true" />
+            <span>{v}</span>
+            <span class="sr-only">: not included</span>
           </li>
         ))
       }
@@ -88,29 +87,27 @@ const voids = ['Cloud upload', 'Account', 'Meeting bot', 'Usage tracking'];
 
   table {
     width: 100%;
-    border-collapse: collapse;
-    background: var(--paper);
-    border: 1px solid var(--crease);
-    border-radius: var(--radius);
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: 0 0 0 1px var(--line);
     overflow: hidden;
   }
 
   thead th {
     text-align: left;
-    font: 600 0.72rem var(--font-tape);
-    font-stretch: 80%;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 500;
     color: var(--muted);
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--crease);
-    background: var(--paper-fold);
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line);
   }
 
   tbody th,
   td {
-    padding: 18px 20px;
-    border-bottom: 1px solid var(--rule);
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
     text-align: left;
   }
@@ -120,9 +117,9 @@ const voids = ['Cloud upload', 'Account', 'Meeting bot', 'Usage tracking'];
   }
 
   tbody th {
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     width: 32%;
+    color: var(--ink);
   }
 
   td {
@@ -132,30 +129,43 @@ const voids = ['Cloud upload', 'Account', 'Meeting bot', 'Usage tracking'];
   .check {
     font-size: 0.9rem;
     white-space: nowrap;
+    color: var(--muted);
   }
 
   .state {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     white-space: nowrap;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font: 700 0.8rem var(--font-display);
+    padding: 5px 12px;
+    border-radius: var(--pill);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .state::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
   }
 
   .stays {
-    color: var(--ok);
-    background: color-mix(in srgb, var(--ok) 12%, var(--paper));
+    color: var(--ink);
+    background: var(--panel);
   }
 
+  /* The one hue in this table: the choice the user makes. */
   .choice {
-    color: var(--violet);
-    background: var(--violet-soft);
+    color: var(--choice-ink, var(--accent));
+    background: var(--choice-bg, var(--accent-soft));
   }
 
   .voids p {
-    font-family: var(--font-display);
-    font-weight: 700;
-    margin-bottom: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--ink);
   }
 
   .voids ul {
@@ -164,60 +174,45 @@ const voids = ['Cloud upload', 'Account', 'Meeting bot', 'Usage tracking'];
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
   .voids li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 10px 12px;
+    border-radius: var(--pill);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+
+  .x {
     position: relative;
-    display: grid;
-    place-items: center;
-    min-width: 168px;
-    padding: 18px 20px;
-    background: var(--paper);
-    border: 1px dashed var(--crease);
-    border-radius: var(--radius-sm);
-    color: var(--muted);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--panel);
   }
 
-  .voids s {
-    text-decoration-thickness: 1px;
-  }
-
-  .stamp {
+  .x::before,
+  .x::after {
+    content: '';
     position: absolute;
-    inset: auto -6px -10px auto;
-    padding: 1px 8px;
-    border: 2px solid var(--void);
-    border-radius: 4px;
-    color: var(--void);
-    background: color-mix(in srgb, var(--void-soft) 70%, transparent);
-    font: 800 0.8rem var(--font-display);
-    letter-spacing: 0.12em;
-    rotate: -8deg;
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 1.6px;
+    margin: -0.8px 0 0 -4.5px;
+    border-radius: 1px;
+    background: var(--ink-2);
+    rotate: 45deg;
   }
 
-  /* The stamps press down once when the fold comes into view. */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js:not(.still)) .output .stamp {
-      opacity: 0;
-      scale: 1.6;
-    }
-
-    :global(.js:not(.still)) .output:global(.is-in) .stamp {
-      animation: stamp 320ms var(--ease-step) forwards;
-      animation-delay: calc(500ms + var(--i) * 140ms);
-    }
-
-    @keyframes stamp {
-      60% {
-        opacity: 1;
-        scale: 0.94;
-      }
-      100% {
-        opacity: 1;
-        scale: 1;
-      }
-    }
+  .x::after {
+    rotate: -45deg;
   }
 
   @media (max-width: 640px) {
@@ -228,9 +223,13 @@ const voids = ['Cloud upload', 'Account', 'Meeting bot', 'Usage tracking'];
     tbody tr {
       display: grid;
       grid-template-columns: 1fr auto;
-      border-bottom: 1px solid var(--rule);
-      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 18px;
       gap: 6px 12px;
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
     }
 
     tbody th,
@@ -243,10 +242,6 @@ const voids = ['Cloud upload', 'Account', 'Meeting bot', 'Usage tracking'];
     td:first-of-type {
       grid-column: 1 / -1;
       grid-row: 2;
-    }
-
-    .voids li {
-      min-width: calc(50% - 6px);
     }
   }
 </style>

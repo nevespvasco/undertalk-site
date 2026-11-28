@@ -18,11 +18,11 @@ import { FAQ } from '../lib/site';
 
 <style>
   .faq {
-    border-top: 1px solid var(--crease);
+    border-top: 1px solid var(--line);
   }
 
   details {
-    border-bottom: 1px solid var(--crease);
+    border-bottom: 1px solid var(--line);
   }
 
   summary {
@@ -45,15 +45,16 @@ import { FAQ } from '../lib/site';
   }
 
   summary:hover h3 {
-    color: var(--violet);
+    color: var(--ink-2);
   }
 
   .sign {
     position: relative;
     flex: none;
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--crease);
+    width: 32px;
+    height: 32px;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
     border-radius: 50%;
   }
 
@@ -66,7 +67,7 @@ import { FAQ } from '../lib/site';
     height: 2px;
     margin: -1px 0 0 -6px;
     border-radius: 1px;
-    background: var(--violet);
+    background: var(--ink);
     transition: rotate 220ms var(--ease-out);
   }
 

@@ -90,10 +90,10 @@ const timeline = CALL.map((l) => {
 <style>
   .names {
     margin: 0;
-    background: var(--paper);
-    border: 1px solid var(--crease);
-    border-radius: var(--radius);
-    padding: clamp(18px, 2.4vw, 28px);
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-2);
+    padding: clamp(20px, 2.6vw, 30px);
     display: grid;
     gap: 18px;
   }
@@ -113,10 +113,10 @@ const timeline = CALL.map((l) => {
     min-height: 40px;
     padding: 0 14px;
     border-radius: 999px;
-    border: 1px solid var(--crease);
-    background: var(--paper);
+    border: 1px solid var(--line);
+    background: var(--surface);
     color: var(--ink);
-    font: 650 0.95rem var(--font-display);
+    font: 600 0.92rem var(--font);
     cursor: pointer;
     transition:
       background-color 160ms var(--ease-out),
@@ -133,7 +133,7 @@ const timeline = CALL.map((l) => {
   }
 
   .chip:hover {
-    background: var(--ground);
+    background: var(--bg);
   }
 
   .chip:active {
@@ -143,20 +143,20 @@ const timeline = CALL.map((l) => {
   .chip[aria-pressed='true'] {
     border-color: var(--c);
     color: var(--c);
-    background: color-mix(in srgb, var(--dot) 12%, var(--paper));
+    background: color-mix(in srgb, var(--dot) 12%, var(--surface));
   }
 
   .chip[data-who='all'][aria-pressed='true'] {
-    border-color: var(--violet);
-    color: var(--violet);
-    background: var(--violet-soft);
+    border-color: var(--ink);
+    color: #fff;
+    background: var(--ink);
   }
 
   .when {
     position: relative;
     height: 10px;
     border-radius: 3px;
-    background: var(--ground-2);
+    background: var(--panel);
     overflow: hidden;
   }
 
@@ -164,7 +164,7 @@ const timeline = CALL.map((l) => {
     position: absolute;
     top: 0;
     bottom: 0;
-    border-right: 2px solid var(--paper);
+    border-right: 2px solid var(--surface);
     transition: opacity 240ms var(--ease-out);
   }
 
@@ -182,7 +182,7 @@ const timeline = CALL.map((l) => {
     gap: 10px;
     align-items: baseline;
     padding: 8px 10px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--r-sm);
     transition:
       opacity 240ms var(--ease-out),
       background-color 240ms var(--ease-out);
@@ -193,16 +193,16 @@ const timeline = CALL.map((l) => {
   }
 
   .at {
-    font-family: var(--font-tape);
-    font-stretch: 85%;
+    font-family: var(--mono);
+    
     font-size: 0.74rem;
     color: var(--muted);
   }
 
   .lines b {
     color: var(--c);
-    font-family: var(--font-display);
-    font-weight: 750;
+    font-family: var(--font);
+    font-weight: 600;
   }
 
   .text {
@@ -222,7 +222,7 @@ const timeline = CALL.map((l) => {
   [data-focus='daniel'] .lines li[data-who='daniel'],
   [data-focus='priya'] .lines li[data-who='priya'] {
     opacity: 1;
-    background: color-mix(in srgb, var(--dot) 9%, var(--paper));
+    background: color-mix(in srgb, var(--dot) 9%, var(--surface));
   }
 
   [data-focus='you'] .when i[data-who='you'],
@@ -239,7 +239,7 @@ const timeline = CALL.map((l) => {
     gap: 8px 16px;
     font-size: 0.88rem;
     color: var(--ink-2);
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--line);
     padding-top: 12px;
   }
 

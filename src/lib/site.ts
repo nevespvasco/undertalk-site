@@ -5,7 +5,7 @@ export const SITE = {
   name: 'Undertalk',
   tagline: 'Private meeting notes that never leave your computer.',
   description:
-    'Undertalk records your calls, transcribes them on your computer and tells you who said what. Free, open source, no bot in the call, no cloud. For Linux, macOS and Windows.',
+    'Undertalk records your calls, transcribes them on your computer and tells you who said what. Free, open source, no cloud, and nothing joins your calls. For Linux, macOS and Windows.',
   platforms: 'Linux, macOS and Windows',
 };
 
@@ -71,7 +71,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: 'Does a bot join my meeting?',
-    a: 'No. Undertalk records your microphone and your computer’s sound, so it works with any call without joining it.',
+    a: 'No. Undertalk records your microphone and your computer’s sound, so nothing joins Zoom, Meet or Teams calls. For Discord servers you run, you can optionally add your own bot to hear each person separately.',
   },
   {
     q: 'Do the other people know I am recording?',

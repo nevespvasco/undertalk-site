@@ -38,7 +38,7 @@ const groups: Group[] = [
       { name: 'Voices remembered', text: 'Choose to remember a voice and Undertalk recognises that person in later meetings. Only voices you choose become profiles.' },
       { name: 'Double-check after Stop', text: 'When the call ends, it listens again for pitch and timbre, moves misjudged lines, splits two people it merged and rejoins one it split.' },
       { name: 'Names from the call', text: 'On Google Meet, Teams, Zoom or Discord it can read who is on the call and who is speaking from the meeting window.', note: 'Early support: not yet checked on every real call.' },
-      { name: 'Discord, person by person', text: 'With your own bot in the voice channel, every person arrives on their own audio stream, so overlapping speech is kept and each line carries their Discord name.' },
+      { name: 'Discord, person by person', text: 'Optional, for Discord servers you run: add your own bot to a voice channel and every person arrives on their own audio stream, so overlapping speech is kept. Nothing ever joins Zoom, Meet or Teams calls.' },
       { name: 'Speaker analytics', text: 'Talk time, words per minute, turns, questions asked and a timeline of who spoke when.' },
     ],
   },
@@ -145,7 +145,7 @@ const groups: Group[] = [
       </p>
       <div class="cta">
         <DownloadKey />
-        <a class="key" href="/privacy">How your data is handled</a>
+        <a class="btn" href="/privacy">How your data is handled</a>
       </div>
     </div>
   </div>
@@ -174,9 +174,9 @@ const groups: Group[] = [
 
   dl {
     margin: 0;
-    background: var(--paper);
-    border: 1px solid var(--crease);
-    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
   }
 
   .item {
@@ -184,7 +184,7 @@ const groups: Group[] = [
     grid-template-columns: minmax(150px, 15rem) minmax(0, 1fr);
     gap: 8px 32px;
     padding: 20px 24px;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--line);
   }
 
   .item:last-child {
@@ -192,7 +192,7 @@ const groups: Group[] = [
   }
 
   dt {
-    font-family: var(--font-display);
+    font-family: var(--font);
     font-weight: 750;
   }
 

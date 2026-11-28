@@ -1,116 +1,58 @@
-/* Undertalk tokens.
-   Colours are the app's own (whisperbrain ui/styles.css), pinned in PRODUCT.md.
-   World: a stenotype paper tape folded on the app's lavender ground. */
+/* Undertalk tokens: silver and near-black, with the app's violet used only as light. */
 
 :root {
   color-scheme: light;
 
-  /* Ground and paper */
-  --ground: #f4f3fa;
-  --ground-2: #eceaf7;
-  --paper: #ffffff;
-  --paper-fold: #f7f6fc;
-  --crease: #dedbee;
-  --rule: #e9e7f3;
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --panel: #efeff2;
+  --line: #e4e4e9;
+  --line-2: #d4d4db;
 
-  /* Ink */
-  --ink: #1c1a29;
-  --ink-2: #3d3a52;
-  --muted: #625f79;
+  --ink: #0c0c10;
+  --ink-2: #3a3a44;
+  --muted: #62626e;
 
-  /* The app's violet carries every stroke and the one main action */
-  --violet: #6450cb;
-  --violet-2: #8a7af0;
-  --violet-ink: #ffffff;
-  --violet-soft: #efecff;
-  --violet-line: #d9d2ff;
+  /* The voice: the app's violet, as glow and live state only. */
+  --accent: #6450cb;
+  --accent-2: #8a7af0;
+  --accent-3: #b3a8ff;
+  --accent-ink: #ffffff;
+  --accent-soft: #efecff;
+  --accent-line: #d9d2ff;
 
-  /* Meaning */
   --ok: #15803d;
   --void: #c92a30;
-  --void-soft: #fdecec;
   --mark: #fff0a8;
 
-  /* Speaker colours, in the app's order */
+  /* Speaker colours from the app, and darker text variants for AA on white. */
   --spk-1: #7c5cff;
   --spk-2: #ef6f6c;
   --spk-3: #f59e0b;
   --spk-4: #10b981;
   --spk-5: #3b82f6;
-  /* Darker text variants so names pass AA on paper */
   --spk-1-ink: #5b3fe0;
   --spk-2-ink: #c2413e;
   --spk-3-ink: #a35f00;
   --spk-4-ink: #0b7a55;
   --spk-5-ink: #1f5fd1;
 
-  --font-display: 'Schibsted Grotesk Variable', 'Arial Narrow', sans-serif;
-  --font-text: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
-  --font-tape: 'Martian Mono Variable', ui-monospace, monospace;
+  --font: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, monospace;
 
-  --radius: 12px;
-  --radius-sm: 8px;
+  --r-sm: 10px;
+  --r: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --pill: 999px;
+
   --gutter: 20px;
   --max: 1200px;
-  --measure: 68ch;
-  --header-h: 64px;
+  --header-h: 76px;
+
+  --shadow-1: 0 1px 2px rgb(12 12 16 / 0.04), 0 4px 14px rgb(12 12 16 / 0.04);
+  --shadow-2: 0 2px 6px rgb(12 12 16 / 0.04), 0 18px 48px rgb(12 12 16 / 0.08);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-step: cubic-bezier(0.2, 0, 0, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --ground: #0e0e14;
-    --ground-2: #14141c;
-    --paper: #1a1a24;
-    --paper-fold: #181821;
-    --crease: #31313f;
-    --rule: #262633;
-    --ink: #ecebf4;
-    --ink-2: #cfcde0;
-    --muted: #9b98b0;
-    --violet: #9b8cff;
-    --violet-2: #b3a8ff;
-    --violet-ink: #120d2e;
-    --violet-soft: #262044;
-    --violet-line: #3d3570;
-    --ok: #4ade80;
-    --void: #f87171;
-    --void-soft: #331a1c;
-    --mark: #5b4b12;
-    --spk-1-ink: #a693ff;
-    --spk-2-ink: #f59a98;
-    --spk-3-ink: #f8bb4f;
-    --spk-4-ink: #4fd3a6;
-    --spk-5-ink: #7fb0f8;
-  }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --ground: #0e0e14;
-  --ground-2: #14141c;
-  --paper: #1a1a24;
-  --paper-fold: #181821;
-  --crease: #31313f;
-  --rule: #262633;
-  --ink: #ecebf4;
-  --ink-2: #cfcde0;
-  --muted: #9b98b0;
-  --violet: #9b8cff;
-  --violet-2: #b3a8ff;
-  --violet-ink: #120d2e;
-  --violet-soft: #262044;
-  --violet-line: #3d3570;
-  --ok: #4ade80;
-  --void: #f87171;
-  --void-soft: #331a1c;
-  --mark: #5b4b12;
-  --spk-1-ink: #a693ff;
-  --spk-2-ink: #f59a98;
-  --spk-3-ink: #f8bb4f;
-  --spk-4-ink: #4fd3a6;
-  --spk-5-ink: #7fb0f8;
 }

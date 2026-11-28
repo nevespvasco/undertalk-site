@@ -44,7 +44,8 @@ Constraints:
 
 - Name: Undertalk ("the talk underneath": it listens in the background, without joining the call). Chosen by the user 2026-11-28.
 - Voice: calm, direct, honest; short sentences; no AI hype; say what the app does not do as clearly as what it does.
-- Palette pinned by the user (2026-11-28): use the app's own colours from ../whisperbrain/ui/styles.css. Light: bg #f4f3fa, bg-2 #eceaf7, card #ffffff, line #e9e7f3, text #1c1a29, text-2 #3d3a52, muted #625f79, accent #6450cb, accent-2 #8a7af0, accent-soft #efecff, ok #15803d, danger #c92a30, warn #b45309, info #2563eb, mark #fff0a8. Dark: bg #0e0e14, card #1a1a24, line #262633, text #ecebf4, muted #9b98b0, accent #9b8cff, accent-2 #b3a8ff, accent-ink #120d2e, accent-soft #262044. Speaker colours (ui/lib.js): #7c5cff #ef6f6c #f59e0b #10b981 #3b82f6 #ec4899 #14b8a6 #8b5cf6 #f97316 #0ea5e9 #84cc16 #e11d48.
+- Rebrand (user, 2026-11-28): "a modern design, sophisticated, clean, and expensive", built from scratch with a new logo. Look references named by the user: dribbble.com/shots/27026874 (AI voice transcription site: silver-white, black pill buttons, glowing voice orb, product window), dribbble.com/shots/26057663 (Optikka: stone ground, hairline grid, huge grotesk, sculptural object), dribbble.com/shots/27297245 (clean white SaaS, soft grey UI cards, black pills).
+- Confirmed choices (2026-11-28): colours are silver and near-black with the app's violet (#6450cb, #8a7af0, #b3a8ff) used only as a luminous voice glow; the logo is a symbol plus wordmark; the hero is a live voice-to-notes moment. The app's speaker colours stay for names in transcripts. This replaces the earlier "use the app's palette everywhere" pin.
 - Plan doc with the page map and copy: https://claude.ai/artifact/2uhfzfyokSBssYhFRKnVX1 (its palette and fonts were proposals, now replaced by the pinned palette above).
 
 ## Evidence on Hand

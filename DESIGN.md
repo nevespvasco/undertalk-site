@@ -1,24 +1,31 @@
 ---
 name: Undertalk
-description: Private meeting notes that never leave your computer, printed as one stenotype tape.
+description: Private meeting notes that never leave your computer; a silver-white page where the only colour is the violet glow of a voice being heard.
 colors:
-  violet: "#6450cb"
-  violet-2: "#8a7af0"
-  violet-ink: "#ffffff"
-  violet-soft: "#efecff"
-  violet-line: "#d9d2ff"
-  ground: "#f4f3fa"
-  ground-2: "#eceaf7"
-  paper: "#ffffff"
-  paper-fold: "#f7f6fc"
-  crease: "#dedbee"
-  rule: "#e9e7f3"
-  ink: "#1c1a29"
-  ink-2: "#3d3a52"
-  muted: "#625f79"
+  accent: "#6450cb"
+  accent-2: "#8a7af0"
+  accent-3: "#b3a8ff"
+  accent-ink: "#ffffff"
+  accent-soft: "#efecff"
+  accent-line: "#d9d2ff"
+  bg: "#f5f5f7"
+  surface: "#ffffff"
+  panel: "#efeff2"
+  line: "#e4e4e9"
+  line-2: "#d4d4db"
+  ink: "#0c0c10"
+  ink-2: "#3a3a44"
+  muted: "#62626e"
+  ink-hover: "#26262e"
+  night-surface: "#15151b"
+  night-panel: "#1c1c23"
+  night-line: "#26262f"
+  night-ink: "#f4f4f6"
+  night-ink-2: "#c7c7d1"
+  night-muted: "#8f8f9c"
+  night-choice: "#c9c1ff"
   ok: "#15803d"
   void: "#c92a30"
-  void-soft: "#fdecec"
   mark: "#fff0a8"
   spk-1: "#7c5cff"
   spk-2: "#ef6f6c"
@@ -32,283 +39,288 @@ colors:
   spk-5-ink: "#1f5fd1"
 typography:
   display:
-    fontFamily: "Schibsted Grotesk Variable, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.5rem, 5.6vw, 4.75rem)"
-    fontWeight: 760
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 5.4vw, 4.6rem)"
+    fontWeight: 560
     lineHeight: 1.04
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Schibsted Grotesk Variable, Arial Narrow, sans-serif"
-    fontSize: "clamp(2rem, 4.2vw, 3.4rem)"
-    fontWeight: 760
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.1rem, 4vw, 3.4rem)"
+    fontWeight: 560
     lineHeight: 1.04
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.035em"
   title:
-    fontFamily: "Schibsted Grotesk Variable, Arial Narrow, sans-serif"
-    fontSize: "1.3rem"
-    fontWeight: 760
-    lineHeight: 1.2
-    letterSpacing: "-0.015em"
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  lede:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.1rem, 1.5vw, 1.25rem)"
+    fontWeight: 400
+    lineHeight: 1.6
   body:
-    fontFamily: "Atkinson Hyperlegible Next Variable, system-ui, sans-serif"
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
-  lede:
-    fontFamily: "Atkinson Hyperlegible Next Variable, system-ui, sans-serif"
-    fontSize: "clamp(1.1rem, 1.5vw, 1.3rem)"
-    fontWeight: 400
-    lineHeight: 1.6
-  tape:
-    fontFamily: "Martian Mono Variable, ui-monospace, monospace"
-    fontSize: "10.5px"
-    fontWeight: 400
-    lineHeight: 18px
-    fontVariation: "'wdth' 75"
   label:
-    fontFamily: "Martian Mono Variable, ui-monospace, monospace"
-    fontSize: "0.72rem"
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 600
+    lineHeight: 1.4
+  mono:
+    fontFamily: "Geist Mono Variable, ui-monospace, monospace"
+    fontSize: "0.74rem"
     fontWeight: 400
-    fontVariation: "'wdth' 85"
+    lineHeight: 1.4
+  wordmark:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.28rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+    fontVariation: "'wdth' 105"
 rounded:
-  tick: "3px"
-  stamp: "4px"
-  sm: "8px"
-  md: "12px"
+  xs: "6px"
+  sm: "10px"
+  md: "16px"
+  lg: "24px"
+  xl: "32px"
   pill: "999px"
 spacing:
   gutter: "20px"
-  header: "64px"
-  spine: "150px"
-  spine-narrow: "14px"
   max: "1200px"
-  tape-max: "1360px"
-  measure: "68ch"
-  cell: "11px"
+  header-h: "76px"
+  section: "clamp(56px, 8vw, 104px)"
+  frame-pad: "clamp(20px, 2.6vw, 30px)"
 components:
-  key-main:
-    backgroundColor: "{colors.violet}"
-    textColor: "{colors.violet-ink}"
-    typography: "{typography.title}"
-    rounded: "{rounded.sm}"
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.pill}"
     padding: "0 22px"
     height: "48px"
-  key:
-    backgroundColor: "{colors.paper}"
+  button-primary-hover:
+    backgroundColor: "{colors.ink-hover}"
+  button-secondary:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    typography: "{typography.title}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.pill}"
     padding: "0 22px"
     height: "48px"
-  key-hover:
-    backgroundColor: "{colors.paper-fold}"
-  key-compact:
+  button-compact:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.pill}"
+    padding: "0 18px"
+    height: "40px"
+  nav-pill:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.pill}"
+    padding: "8px 8px 8px 20px"
+    height: "56px"
+  nav-link-active:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "8px 14px"
+  product-frame:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.frame-pad}"
+  transcript-line:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
-    padding: "0 16px"
-    height: "42px"
-  plate:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.md}"
-    padding: "20px 22px"
-  chip:
-    backgroundColor: "{colors.paper}"
+    padding: "10px 12px"
+  live-action-item:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "12px 14px"
+  chip-speaker:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
     padding: "0 14px"
     height: "40px"
-  chip-pressed-all:
-    backgroundColor: "{colors.violet-soft}"
-    textColor: "{colors.violet}"
+  chip-state-stays:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
-  state-stays:
-    textColor: "{colors.ok}"
+    padding: "5px 12px"
+  chip-state-choice:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent}"
     rounded: "{rounded.pill}"
-    padding: "4px 10px"
-  state-choice:
-    backgroundColor: "{colors.violet-soft}"
-    textColor: "{colors.violet}"
+    padding: "5px 12px"
+  tag-pill:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
-    padding: "4px 10px"
-  stamp-void:
-    textColor: "{colors.void}"
-    rounded: "{rounded.stamp}"
-    padding: "1px 8px"
-  nav-link:
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.sm}"
-    padding: "8px 12px"
-  nav-link-current:
-    backgroundColor: "{colors.violet-soft}"
-    textColor: "{colors.violet}"
-    rounded: "{rounded.sm}"
-    padding: "8px 12px"
+    padding: "12px 22px"
+  card-soft:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.xl}"
+    padding: "clamp(28px, 5vw, 64px)"
+  dark-band:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.night-ink}"
+    rounded: "{rounded.xl}"
 ---
 
 # Design System: Undertalk
 
 ## Overview
 
-**Creative North Star: "The Steno Tape"**
+**Creative North Star: "The Listening Room"**
 
-The site is one long stenotype tape. Speech goes in as strokes and comes out as named sentences, all on white paper folded over the app's lavender ground. The hero is a full-width strip of paper under the header, split into two folds (the offer, and a sample call printing live). Below it, the strip keeps running down the left edge of the page as a narrow spine, printing each section's heading as violet strokes on the 23-key steno grid, and is cut with a zigzag edge after the closing fold. Every section is a fold of that tape: a hairline crease on top, copy on the left, a working demo on the right.
+Quiet, expensive software for private conversations. The page is a cool silver-white room: white surfaces on a silver ground, near-black type, black pill buttons, soft hairlines. Nothing in it is coloured except the voice. The app's violet appears only as light: the glow of a voice orb that is listening, the item it just wrote down, the focus ring under the visitor's hand, and the one place where the visitor makes a choice. Everything the orb hears lands in calm white product frames as named, sendable notes, with the app's speaker colours marking who said what.
 
-The material is flat paper and ink. Depth comes only from stacked flat plates and hairline creases, never from shadow or colour fades. Colour is the app's own palette, pinned by the product owner: one violet that carries every stroke and the one main action, the app's speaker colours for names, a red reserved for what the product never does. Motion is mechanical: rows print, a timecode ticks, stamps press once, keys press down one step. Nothing drifts.
+Density is low and the whitespace is generous. Display type is a medium-weight, tightly tracked grotesk (Mona Sans), never bold, never shouting; timestamps and keyboard hints are set in Geist Mono. The hero is drawn on a visible hairline construction frame with small nodes where lines cross, the one architectural gesture the world allows. Depth is soft and ambient: frames float on a hairline ring plus a long, faint shadow. One dark band (privacy) inverts the room to near-black for the section where trust is decided.
 
-Density is calm: generous fold padding (48 to 112px), one reading path, short measures for copy (46ch in folds, 68ch on reading pages). Claims sit next to the source that proves them, joined by a leader line.
+The world rejects the noisy AI-SaaS page: no gradient washes across sections, no logo walls, no invented metrics, no stock faces.
 
 **Key Characteristics:**
-- A paper tape on a lavender ground; folds separated by hairline creases.
-- Strokes in violet on a fixed 23-column steno key grid, set in a narrow mono.
-- Speaker names in the app's speaker colours (darkened ink variants on paper).
-- What the product never does is struck through and stamped VOID in red.
-- Every claim stitched to its proof with a leader-line link.
-- Buttons are keys: a thick bottom edge that collapses when pressed.
+- Silver ground, white frames, near-black ink, black pill as the one main action.
+- Violet only as light: voice orb, live action item, close-card mini orb, focus, the "Your choice" chip, the point in the logo.
+- Speaker colours mark names in transcripts and nowhere else.
+- Medium-weight tight grotesk display; mono only for time and keys.
+- Hairline construction frame in the hero; frames ringed by a 1px hairline instead of a border.
+- Slow motion: breathing glow, turning ring, waveform bars, lines easing in; static under reduced motion.
 
 ## Colors
 
-The app's own palette, used as paper, crease, ink and one violet; colour means something every time it appears.
+A monochrome silver-and-ink palette with one luminous violet reserved for the voice, plus the app's five speaker colours for names.
 
 ### Primary
-- **Stroke Violet** (`violet`): every printed stroke, the main Download key, links, focus rings, the active leader line and the current nav item. On paper it is the only saturated colour apart from speaker names.
-- **Light Violet** (`violet-2`): reserved second violet from the app palette; not in visible use on light surfaces.
-- **Violet Wash** (`violet-soft`): pressed and current states (current nav link, the "All" chip, "Your choice" status, citation pips, the freshly printed stroke row, the focus halo on the Ask field).
-- **Violet Hairline** (`violet-line`): text selection, the Ask field border, outlined replay control, the slashes between tool names.
-
-### Secondary
-- **Speaker Colours** (`spk-1` to `spk-5`): the app's speaker order, used only as small swatches (9px rounded squares beside names and on chips, the leader-end marker, talk-time bars).
-- **Speaker Inks** (`spk-1-ink` to `spk-5-ink`): darker variants of the same hues, used whenever a speaker's name is set as text, so names pass AA on paper.
-
-### Tertiary
-- **Void Red** (`void`, with `void-soft` wash): the VOID stamp on things the product does not have, and the recording dot in the sample call. Nothing else.
-- **Kept Green** (`ok`): "Stays here" status only.
-- **Highlighter** (`mark`): a line targeted from a citation (`:target`) in the names demo.
+- **Voice Violet** (accent): the live voice. The orb's ring and glow, the "Listening" label inside the orb, the action-item checkbox stroke, the focus outline, caret colour, the "Your choice" state chip, the dot in the logo mark.
+- **Glow Violet** (accent-2) and **Halo Lilac** (accent-3): only inside the orb's conic ring and radial halo, the close-card mini orb and its soft top bloom, and as the underline colour of prose links.
+- **Live Wash** (accent-soft) with **Live Hairline** (accent-line): the fill and 1px edge of the action item the orb just produced; accent-line is also the text selection colour.
 
 ### Neutral
-- **Lavender Ground** (`ground`, `ground-2`): the page itself; `ground-2` is hover fill for nav and index links and the empty track of meters.
-- **Tape Paper** (`paper`): every plate, the hero tape, the left-edge spine, the closing fold, paper-ground folds.
-- **Folded Paper** (`paper-fold`): the second hero fold, the phone stroke strip, table header rows, quiet notes.
-- **Crease** (`crease`): every structural hairline: fold tops, plate borders, key edges, the spine's edges.
-- **Rule** (`rule`): lighter internal rows inside a plate (table rows, list rows, caption tops).
-- **Ink / Ink 2 / Muted** (`ink`, `ink-2`, `muted`): headings and strong text; body copy in folds and reading pages; timecodes, captions and fine print.
+- **Silver Ground** (bg): the page background and the fill of transcript lines inside a frame.
+- **White Surface** (surface): every product frame, card, pill and the footer.
+- **Soft Panel** (panel): active nav link, menu hover, the "stays on your computer" chip, inline code, the giant footer wordmark (set in panel so it reads as a watermark).
+- **Hairline** (line) and **Hairline Strong** (line-2): construction lines, frame rings, table rules, secondary button border and node rings.
+- **Ink** (ink): headings, body text, the black pill button, checklist bullets, the dark band background, waveform bars.
+- **Ink Soft** (ink-2) and **Muted** (muted): ledes and supporting copy; captions, timestamps, nav links at rest.
+- **Night set** (night-surface, night-panel, night-line, night-ink, night-ink-2, night-muted, night-choice): the privacy dark band re-maps the neutral tokens to these values locally so the same components render inverted; night-choice is the violet chip text on dark.
 
-Dark theme maps to the app's dark tokens (ground #0e0e14, paper #1a1a24, crease #31313f, rule #262633, ink #ecebf4, muted #9b98b0, violet #9b8cff with violet-ink #120d2e, void #f87171, ok #4ade80), applied by `prefers-color-scheme` unless `data-theme="light"`, and forced with `data-theme="dark"`. Speaker inks lighten in dark.
+### Speaker and status
+- **Speaker colours** (spk-1 to spk-5) are the dot beside each name and the bar segments of who-spoke-when; the **-ink** variants are the name text, darkened for AA on white.
+- **Recording Red** (void): the 7px recording dot in a live frame only.
+- **Highlighter** (mark): the background of a transcript line reached by a citation link.
 
 ### Named Rules
-**The Pinned Palette Rule.** Colours come from the app's own stylesheet and nowhere else. A new surface may use these tokens; it may not add a hue.
+**The Voice Rule.** Violet is light, not paint. It appears only where the voice is heard or the visitor acts: the orb, the live action item, the close-card mini orb, focus, the one choice chip, the logo point. Privacy states, buttons, cards, headings and decorative fills stay monochrome.
 
-**The Violet Prints Rule.** Violet means "printed by Undertalk" or "the action": strokes, links, the main key, the current state. Never decorative fills or large backgrounds.
-
-**The Void Is Rare Rule.** Red appears only on VOID stamps and the recording dot. It never signals a generic error or emphasis on this site.
+**The Names Rule.** Speaker colours mark people and nothing else. Never use a speaker colour as a section accent or icon fill.
 
 ## Typography
 
-**Display Font:** Schibsted Grotesk (with Arial Narrow, sans-serif)
-**Body Font:** Atkinson Hyperlegible Next (with system-ui)
-**Label/Mono Font:** Martian Mono, set narrow (`font-stretch` 75 to 85%)
+**Display Font:** Mona Sans Variable (with ui-sans-serif, system-ui)
+**Body Font:** Mona Sans Variable
+**Label/Mono Font:** Geist Mono Variable (with ui-monospace)
 
-**Character:** A dense, newsprint-tight grotesk for what is claimed, a legibility-first text face for what is explained, and a condensed mono for everything the machine prints.
+**Character:** One grotesk carries everything, at a medium 560 weight with tight negative tracking for headings, so the page feels engineered and calm rather than loud. Mono is a quiet instrument voice for timestamps, durations and keyboard hints.
 
 ### Hierarchy
-- **Display** (760, clamp 2.5 to 4.75rem, 1.04, -0.03em): page H1; in the hero fold set slightly smaller (clamp 2.3 to 4.1rem, 14ch max). Balanced wrapping.
-- **Headline** (760, clamp 2 to 3.4rem, 1.04): fold headings; the close runs larger (to 4.4rem, 16ch).
-- **Title** (760, 1.3rem, 1.2, -0.015em): plate titles, FAQ questions. Speaker names and table row heads use the display face at 700 to 750 at body size.
-- **Body** (400, 1.0625rem, 1.6): running text. Fold copy at 1.12rem in `ink-2`, 46ch max; reading pages at 68ch.
-- **Lede** (400, clamp 1.1 to 1.3rem): one line of subcopy under a hero or page title, 40 to 58ch.
-- **Tape** (mono, 10.5px, 18px line, 75% width): the key row and stroke rows, one character per grid cell. The spine prints at the same 10.5px on a 16px line.
-- **Label** (mono, 0.72 to 0.78rem, 80 to 85% width): timecodes, the tape header ("REC", call meta), channel footnotes, table column heads (these alone are uppercase with 0.08em tracking).
+- **Display** (560, clamp(2.6rem, 5.4vw, 4.6rem), 1.04): page H1; hero H1 capped at 12ch. Page heads use clamp(2.4rem, 5vw, 4rem) at 18ch.
+- **Headline** (560, clamp(2.1rem, 4vw, 3.4rem), 1.04): section H2s, balanced wrap. The close card scales to clamp(2.3rem, 5vw, 4rem) at 14ch.
+- **Title** (600, 1.25rem, 1.25, -0.02em): H3s in step cards, FAQ questions, frame titles.
+- **Lede** (400, clamp(1.1rem, 1.5vw, 1.25rem), 1.6): the one sentence under a heading, ink-2, 44ch.
+- **Body** (400, 1.0625rem, 1.6): running copy; reading pages cap at 68ch.
+- **Label** (600, about 0.9rem): speaker names, chips, owners; nav links at 500.
+- **Mono** (400, 0.72 to 0.75rem): timestamps, recording time, due dates, keyboard caps.
+- **Wordmark** (600, 1.28rem, -0.04em, width 105%): lowercase "undertalk" beside the mark; the footer sets it at clamp(4rem, 19vw, 16.5rem), -0.06em, cropped by the page foot.
 
 ### Named Rules
-**The Machine Prints Mono Rule.** The mono face is for things a machine would print: strokes, timecodes, keyboard shortcuts, column heads of a data table. Never for headings or marketing copy.
+**The Medium Voice Rule.** Headings sit at 560 with -0.035em tracking. Never set display type bold or uppercase; weight comes from size and tightness.
 
-**The Plain Heading Rule.** Fold headings stand alone as plain sentences. A section's label is printed as strokes on the spine, not as a tracked caps line above the heading.
+**The Instrument Rule.** Mono is only for machine facts: time, duration, dates, keys. Never for headings or labels.
 
 ## Layout
 
-The page is a single column of folds inside a 1360px tape, with a 1200px `wrap` (20px gutter) for header, footer and reading pages. The 64px header is sticky and always carries the Download key.
+A centred container (max 1200px, 20px gutter) with sections spaced by clamp(56px, 8vw, 104px). The hero is two equal columns: copy left, stage right, where the voice orb (220px) overlaps the top-left of a 480px product frame. Feature sections alternate 5:7 and 7:5 columns, the demo sitting on a 32px-radius silver stage. "How it works" is three equal soft cards; the FAQ is a 5:7 split with a sticky heading. Section heads are centred, 760px wide, with a 54ch intro.
 
-The homepage below the hero runs on a 150px spine on the left edge (14px under 900px, where spine prints hide). Inside each fold, copy and demo sit on the **23-column steno key grid** (12px column gap): copy spans 9 columns and sticks under the header while the demo (columns 11 to 23) scrolls past; at 1100px copy takes 10 and demo starts at 12; under 900px both span the full width. A fold without a demo spans 15 columns. Fold padding is clamp(48, 7vw, 96px) top and clamp(64, 8vw, 112px) bottom.
+Responsive: below 980px the hero stacks and the middle construction line drops; below 900px feature, step, open-source and FAQ grids collapse to one column; below 860px the nav collapses into a round menu button; below 560px the hero reorders so the orb and frame follow the headline and buttons in the first screen, the orb shrinks to 118px and its label hides. The header is sticky, a floating pill inset 12px from the top.
 
-The hero tape is two folds (offer, call) at 1 : 1.05, stacking under 1080px; under 700px the call's stroke columns hide and a three-row stroke strip appears beside the offer instead. Reading pages (privacy, features) use a 220px sticky index plus a content column, collapsing to one column at 900px. The download page sets its three systems as equal plates in three columns, stacking at 980px. Wide tables in release notes scroll inside their own block (cells at least 7.5rem, normal word breaking) instead of widening the page.
-
-**The One Grid Rule.** The 23-key steno row is the column system for tape content. New folds place copy and demos on it rather than on a 12-column grid.
+**The Construction Frame Rule.** The hero is drawn on hairlines: a top and bottom rule plus three verticals (left, centre, right) that overshoot by 28px, each carrying a 7px white node ringed in line-2 near its ends. It belongs to the hero; other sections use whitespace, not grid lines.
 
 ## Elevation & Depth
 
-Flat. There are no drop shadows and no colour gradients. Depth is conveyed by stacking flat plates (paper on folded paper on lavender ground) and by 1px crease hairlines. Two pieces of physical depth are native to the world: keys carry a 3px bottom edge that collapses to 1px when pressed (2px on keyboard-shortcut caps), and the VOID stamp sits rotated -8deg over its plate. The spine is drawn with a mask, not a fill fade, to cut its zigzag end.
+Soft and ambient. Frames are separated from the silver ground by a 1px hairline ring drawn as a spread shadow (`0 0 0 1px` line) rather than a border, plus, for product frames, a long faint shadow. Shadows lift slightly on hover (buttons rise 1px, step cards 3px, tag pills 2px). The orb carries the only coloured depth: a blurred violet halo and a violet-tinted drop under its white core.
 
 ### Shadow Vocabulary
-- **Focus halo** (`box-shadow: 0 0 0 4px var(--violet-soft)`): a flat 4px ring, used on the live Ask field and on a download plate reached by `:target`. It is a solid ring, not a cast shadow.
+- **Rest** (`--shadow-1`: two layers, 4% ink): buttons and the nav pill at rest, tag pills on hover.
+- **Lift** (`--shadow-2`: two layers, 4% and 8% ink, 48px blur): product frames, the ask answer, the terminal card, the menu dropdown, buttons on hover.
+- **Ring** (`0 0 0 1px var(--line)`): every white surface on the silver ground.
+- **Voice Glow** (`0 10px 30px rgb(100 80 203 / 0.25)`; mini orb `0 10px 40px` at 0.35): the orb cores only.
 
 ### Named Rules
-**The Stacked Paper Rule.** A surface is raised by putting it on paper with a crease border, never by a shadow. If two layers need separating, change the paper tone or add a hairline.
-
-**The Pattern Is Not a Gradient Rule.** Repeating-gradient patterns are allowed where they draw a physical thing: the segmented level meter, the faint 28px ruling of the file note, the spine's cut edge. Smooth colour fades are not.
+**The Hairline Ring Rule.** White surfaces are outlined by a 1px line-coloured ring, never a heavy border and never a shadow alone.
 
 ## Shapes
 
-Gently rounded plates (12px) and keys (8px), pills (999px) for chips and status, small ticks (2 to 4px) for stamps, citation pips, timecode tags, stroke marks and speaker swatches. Speaker swatches are rounded squares, not dots. Borders are 1px crease hairlines throughout; the absence list uses a dashed crease border to read as an empty slot. The tape strip ends in a 22px zigzag cut. List bullets in folds are short violet strokes (12 by 3px), not dots.
+Soft, generous rounding, scaling with the size of the object: 6px for code and focus outlines, 10px for transcript lines and rows inside frames, 16px for menus and vignettes, 24px for product frames and step cards, 32px for stages, the dark band and full-width cards. Every button, chip, nav link and tag is a full pill. The voice is a circle: orb, mini orb, speaker dots, nodes, the FAQ sign. Checkboxes are 5px squares; speaker swatches in the filter chips are 2px squares. The mark is two nested U-shaped sound arcs in ink around a violet point.
 
 ## Components
 
-### Buttons (keys)
-Stenotype keys: solid and pressable.
-- **Shape:** gently rounded (8px), 48px tall, 1px edge with a 3px bottom edge.
-- **Main key:** violet face, white ink, display face at 700; edge is violet mixed 70% with black. One per view region: the Download key, which names the visitor's system once known ("Download for Linux").
-- **Plain key:** paper face, ink text, crease edge; hover fills folded paper.
-- **Hover / Active:** main key lightens 10% toward white; on press both keys drop 2px while the bottom edge collapses to 1px (120ms step easing).
-- **Compact:** 42px, 16px padding, in the header.
-- **Choice key** (download page): plain key, left aligned, 60px tall, with a two-line label (format plus hint in the text face).
+### Buttons
+Black pill for the one main action, white pill for everything else.
+- **Shape:** full pill (999px), 48px tall, 22px side padding, 600 weight at 0.98rem, 18px authored icon.
+- **Primary:** ink fill, white text; hover darkens to ink-hover.
+- **Secondary:** white surface, ink text, 1px line-2 border; hover darkens the border to ink-2.
+- **Hover / Active:** rise 1px and move from Rest to Lift shadow over 200ms ease-out; active returns to rest.
+- **Compact:** 40px, 18px padding, no shadow, used in the nav for Download.
+- **Proof link:** a claim linked to its evidence: ink-2 text, a north-east arrow that nudges up-right on hover.
 
-### Chips (speaker isolation)
-- **Style:** pill, 40px, paper with crease border, display face 650; a 9px rounded-square swatch in the speaker colour precedes the name.
-- **State:** pressed takes the speaker's ink as border and text over a 12% tint of the speaker colour; the "All" chip presses to violet wash. Selecting a speaker dims every other line to 26% and their talk-time bar segments to 20%.
+### Chips
+- **Speaker filter:** white pill with line border and a 2px-square speaker swatch; pressed takes the speaker's ink colour, its border, and a 12% tint of the dot. "Everyone" pressed is a black pill.
+- **State:** small pills with a currentColor dot. "Stays" is panel on ink; "Your choice" is the only hued chip, accent-soft on accent (night-choice on a violet wash in the dark band). "Never" items are white pills with a panel circle holding an ink-2 cross.
+- **Tool pills:** typeset names on white pills, no logos.
 
-### Cards / Containers (plates)
-- **Corner Style:** 12px.
-- **Background:** paper, on ground or folded paper.
-- **Shadow Strategy:** none (see Elevation & Depth).
-- **Border:** 1px crease; internal rows use `rule`.
-- **Internal Padding:** 20 to 22px, up to clamp(20, 3vw, 36px) on large plates.
-
-### Inputs / Fields
-The only field is the sample Ask question: a paper plate with a violet-line border and the flat 4px violet-wash halo, with a keyboard-cap hint (mono, 2px bottom edge). Checkboxes in the file note are native.
+### Cards / Containers
+- **Corner Style:** 24px for product frames and step cards, 32px for stages and full-width cards.
+- **Background:** white surface on silver ground; inner rows on silver ground.
+- **Shadow Strategy:** hairline ring at rest, Lift for product frames (see Elevation & Depth).
+- **Internal Padding:** clamp(20px, 2.6vw, 30px) for frames; clamp(28px, 5vw, 64px) for wide cards.
+- **Dark band:** near-black 32px card inset by the gutter, re-mapping neutral tokens to the night set, with a faint white top glow.
 
 ### Navigation
-Sticky header on the ground at 92% opacity with a light backdrop blur and a crease bottom border. Wordmark in the display face at 800, -0.035em. Links in `ink-2` at 600, 8 by 12px, 8px radius; hover fills `ground-2`; the current page takes violet on violet wash. Under 820px the links fold into a 44px menu button opening a paper panel. The compact Download key is always visible.
+A floating white pill (78% white, saturate and 18px backdrop blur, hairline ring, Rest shadow), max 1120px, three columns: logo left, links centred, compact Download pill right. Links are ink-2 500 pills that take a panel fill on hover and when current. Mobile: a 40px round panel button opens a 16px-radius white menu.
 
-### Proof link (signature)
-A claim stitched to where it can be checked: a 22px hairline leader in muted ink, then underlined violet text ("How capture works, in the source"). Every factual fold ends with one; table rows carry a "Check it" link.
+### Voice Orb (signature)
+A 220px circle: a blurred radial violet halo that breathes (4.2s), a conic violet ring that turns (14s), and a white radial core holding an ink waveform of 3px bars that animate only while listening, with a small violet "Listening" label. Transcript lines appear in the frame on the same clock; the frame ends in the live action item. All motion stops under reduced motion. The close card reprises it as a 72px mini orb under a soft lilac bloom.
 
-### Stroke rows and utterances (signature)
-The key header row (# S T K P W H R A O * E U F R P B L G T S D Z) in muted mono, the vowel keys a step darker. Each utterance is a block of stroke rows pinned to its sentence by a crease leader that turns violet while active and ends in a 7px swatch of the speaker colour; the sentence's words appear in step with their strokes; the newest row flashes violet wash. A running timecode and a replay control sit in the tape head and foot. On phones the stroke columns hide and each speaker name carries the 9px square speaker marker instead.
+### Transcript Line
+Silver row (10px radius, 10px 12px padding) with a speaker dot and name in speaker ink, a mono timestamp, and the text in ink. Lines enter by fading up 8px from a 4px blur over 600ms.
 
-### Spine (signature)
-The narrow strip of white tape paper down the homepage's left edge, crease on both sides, with each fold's heading printed on it as strokes and, for folds during the call, a timecode tag on the crease. It ends in a 22px zigzag cut, 22px below the close.
+### Live Action Item
+The one produced item, in accent-soft with a 1px accent-line edge, a 16px violet-stroked checkbox, bold text and the owner in ink-2.
 
-### VOID stamp (signature)
-The absent thing is set struck through in muted ink inside a dashed slot; a red stamp (display face 800, 0.12em tracking, 2px red border over a void-soft wash, 4px radius, rotated -8deg) overlaps its corner. Stamps press once on entry (scale 1.6 to 0.94 to 1, 320ms, staggered 140ms).
-
-### Status pill
-"Stays here" in green on a 12% green tint, "Your choice" in violet on violet wash; pill, display face 700 at 0.8rem.
-
-### Motion
-Mechanical steps only: stroke rows print on one shared clock, meters step (`steps(6)`), stamps press once, keys drop. Section entrances are a single 14px rise and fade (600ms, ease-out, 70ms stagger) opted in by script. Everything renders in its final static state without script or under `prefers-reduced-motion`.
+### FAQ
+Hairline-ruled disclosure rows; a 32px white ringed circle whose plus rotates to minus; content height animates open when motion is allowed.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put new homepage sections in a fold: crease on top, heading printed on the spine, copy and demo on the 23-column key grid.
-- **Do** end every factual claim with a proof link to the code or document that shows it.
-- **Do** set speaker names in the speaker ink variants (`spk-n-ink`) and keep the raw speaker colours for swatches and bars.
-- **Do** use one main violet key per region; secondary actions are plain paper keys.
-- **Do** separate layers with paper tone and 1px creases.
-- **Do** keep every animation stepped and give it a static final state under reduced motion.
+- **Do** keep every surface white or silver and every action black; let violet appear only where the voice is heard or the visitor chooses.
+- **Do** outline white surfaces with the 1px hairline ring and lift product frames with `--shadow-2`.
+- **Do** set headings in Mona Sans at 560 with -0.035em tracking, and machine facts in Geist Mono.
+- **Do** mark speakers with the app's speaker colours, using the -ink variants for name text on white.
+- **Do** use full pills for buttons, chips and nav links, and 24px or 32px radii for frames and stages.
+- **Do** draw icons on the 24px authored grid (1.75 stroke, round caps).
+- **Do** freeze the orb, ring, waveform, level bars and reveals under reduced motion.
 
 ### Don't:
-- **Don't** add drop shadows, glows or smooth colour gradients; the only ring is the flat 4px violet-wash halo.
-- **Don't** introduce colours outside the app's pinned palette.
-- **Don't** use void red for anything but VOID stamps and the recording dot.
-- **Don't** set a tracked uppercase label above a heading; the spine already prints the section.
-- **Don't** set headings or marketing copy in the mono face.
-- **Don't** build a logo wall or a grid of equal feature cards for tools or features; tools are a typeset index separated by violet-line slashes.
-- **Don't** use drift, parallax or looping decorative motion.
+- **Don't** use violet on privacy states, headings, buttons, card fills, section backgrounds or decorative bars.
+- **Don't** wash sections in colour gradients; the only colour gradients are the orb's own light.
+- **Don't** show logo walls, testimonials, user counts or invented metrics; tools are typeset pills.
+- **Don't** set display type bold or uppercase, or put small labels above headings.
+- **Don't** use speaker colours for anything other than people.
+- **Don't** extend the construction-line grid beyond the hero.
