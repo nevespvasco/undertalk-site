@@ -1,0 +1,181 @@
+---
+// One fold of the tape below the hero. The tape itself runs down the left
+// edge of every fold (the spine, drawn by the .run wrapper); each fold prints
+// its heading as strokes on the spine and, during the call, its timecode on
+// the crease. Copy and demo sit on the 23-column steno key grid.
+import { KEYS, strokeFor, words } from '../lib/steno';
+
+interface Props {
+  id: string;
+  /** Words the spine prints for this fold (usually the heading). */
+  print: string;
+  /** Timecode on the crease, for folds that happen during the call. */
+  time?: string;
+  /** Paper ground instead of the lavender ground. */
+  paper?: boolean;
+  labelledby?: string;
+}
+const { id, print, time, paper = false, labelledby } = Astro.props;
+const hasDemo = Astro.slots.has('demo');
+const rows = words(print).map((w) => new Set(strokeFor(w)));
+---
+
+<section id={id} class:list={['fold-sec', { paper }]} aria-labelledby={labelledby}>
+  <div class="spine-print" aria-hidden="true">
+    {time && <span class="tc">{time}</span>}
+    {
+      rows.map((lit) => (
+        <div class="row">
+          {KEYS.map((k, i) => (
+            <span class:list={{ on: lit.has(i) }}>{lit.has(i) ? k : ''}</span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <div class:list={['fold-grid', { solo: !hasDemo }]}>
+    <div class="copy" data-reveal>
+      <slot />
+    </div>
+    {
+      hasDemo && (
+        <div class="demo" data-reveal style="--i: 1">
+          <slot name="demo" />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .fold-sec {
+    position: relative;
+    border-top: 1px solid var(--crease);
+    padding-block: clamp(48px, 7vw, 96px) clamp(64px, 8vw, 112px);
+  }
+
+  .fold-sec.paper {
+    background: var(--paper);
+  }
+
+  /* What the spine prints: this fold's heading, as strokes. */
+  .spine-print {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--spine);
+    padding: 14px 10px;
+    font-family: var(--font-tape);
+    font-stretch: 75%;
+    font-size: 10.5px;
+    line-height: 16px;
+  }
+
+  .tc {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: -6px 0 8px;
+    translate: 0 -50%;
+    width: fit-content;
+    padding: 1px 6px;
+    background: var(--paper);
+    border: 1px solid var(--crease);
+    border-radius: 3px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(23, minmax(0, 1fr));
+    text-align: center;
+  }
+
+  .row .on {
+    color: var(--violet);
+    font-weight: 700;
+  }
+
+  /* Copy and demo on the 23-column key grid. */
+  .fold-grid {
+    display: grid;
+    grid-template-columns: repeat(23, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 40px;
+    padding-left: calc(var(--spine) + clamp(24px, 4vw, 56px));
+    padding-right: clamp(20px, 3vw, 40px);
+    align-items: start;
+  }
+
+  .copy {
+    grid-column: 1 / span 9;
+    display: grid;
+    gap: 20px;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+
+  .demo {
+    grid-column: 11 / -1;
+  }
+
+  .solo .copy {
+    grid-column: 1 / span 15;
+    position: static;
+  }
+
+  .copy :global(> p) {
+    font-size: 1.12rem;
+    color: var(--ink-2);
+    max-width: 46ch;
+  }
+
+  .copy :global(ul.points) {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    max-width: 46ch;
+  }
+
+  .copy :global(ul.points li) {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  /* A stroke mark, as printed on the tape. */
+  .copy :global(ul.points li::before) {
+    content: '';
+    width: 12px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--violet);
+    translate: 0 -4px;
+  }
+
+  @media (max-width: 1100px) {
+    .copy {
+      grid-column: 1 / span 10;
+    }
+
+    .demo {
+      grid-column: 12 / -1;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .spine-print {
+      display: none;
+    }
+
+    .copy,
+    .demo,
+    .solo .copy {
+      grid-column: 1 / -1;
+      position: static;
+    }
+  }
+</style>

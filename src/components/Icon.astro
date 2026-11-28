@@ -1,0 +1,31 @@
+---
+// Authored icons: one 24px grid, 1.75 stroke, round caps.
+interface Props {
+  name: 'download' | 'arrow' | 'external' | 'check' | 'menu' | 'replay';
+  label?: string;
+}
+const { name, label } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  download: 'M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14',
+  arrow: 'M5 12h13m0 0-5-5m5 5-5 5',
+  external: 'M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7m0-7-9 9',
+  check: 'm5 12.5 4.5 4.5L19 7.5',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  replay: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4',
+};
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"><path d={paths[name]}></path></svg
+>

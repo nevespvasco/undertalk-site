@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../lib/links';
+import { getReleases, formatDate } from '../lib/release';
+
+const releases = await getReleases();
+---
+
+<Base
+  title="Changelog: what changed in each release | Undertalk"
+  description="Release notes for Undertalk, newest first: new features, fixes and what each version changes."
+>
+  <PageHead title="What changed, release by release">
+    <p>
+      Notes for every version, newest first, taken from the project’s releases. The site updates when a new version is
+      published.
+    </p>
+  </PageHead>
+
+  <div class="wrap">
+    {
+      releases.length === 0 ? (
+        <p class="prose">
+          The release notes could not be loaded when this page was built. Read them on{' '}
+          <a href={links.releases} rel="noopener">GitHub Releases</a>.
+        </p>
+      ) : (
+        <ol class="releases">
+          {releases.map((r) => (
+            <li id={r.tag} class="release" data-reveal>
+              <div class="side">
+                <h2>
+                  <a href={`#${r.tag}`}>{r.tag}</a>
+                </h2>
+                <time datetime={r.date}>{formatDate(r.date)}</time>
+                <a class="gh" href={r.url} rel="noopener">
+                  Installers and files
+                </a>
+              </div>
+              <div class="body prose" set:html={r.html || '<p>No notes for this release.</p>'} />
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .releases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+
+  .release {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 72px);
+    padding-block: 40px;
+    border-top: 1px solid var(--crease);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+
+  .side {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+
+  .side h2 {
+    font-size: 2rem;
+  }
+
+  .side h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .side h2 a:hover {
+    color: var(--violet);
+  }
+
+  time {
+    font-family: var(--font-tape);
+    font-stretch: 85%;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .gh {
+    font-size: 0.92rem;
+  }
+
+  .body :global(h1),
+  .body :global(h2),
+  .body :global(h3) {
+    font-size: 1.25rem;
+    margin-top: 12px;
+  }
+
+  .body {
+    min-width: 0;
+  }
+
+  .body :global(p),
+  .body :global(li) {
+    overflow-wrap: break-word;
+  }
+
+  /* Tables keep whole words and scroll inside their own block on phones. */
+  .body :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .body :global(th),
+  .body :global(td) {
+    min-width: 7.5rem;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .body :global(code) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .body :global(img) {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--crease);
+  }
+
+  @media (max-width: 760px) {
+    .release {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .side {
+      position: static;
+    }
+  }
+</style>

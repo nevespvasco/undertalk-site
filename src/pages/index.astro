@@ -1,298 +1,393 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tape from '../components/Tape.astro';
+import Fold from '../components/Fold.astro';
+import Speakers from '../components/Speakers.astro';
+import FileNote from '../components/FileNote.astro';
+import AskDemo from '../components/AskDemo.astro';
+import Output from '../components/Output.astro';
+import Faq from '../components/Faq.astro';
+import DownloadKey from '../components/DownloadKey.astro';
+import Icon from '../components/Icon.astro';
 import { links } from '../lib/links';
+import { FAQ, SITE } from '../lib/site';
+import { getLatest } from '../lib/release';
 
-const title = 'Undertalk: private AI meeting notes on your computer';
-const description =
-  'Record any call, transcribe it on your machine and see who said what. Free, open source, no bot, no cloud. Linux, macOS and Windows.';
+const latest = await getLatest();
 
-// Illustration of the live transcript (sample text, not a real meeting).
-const lines = [
-  { who: 'Ana', voice: 1, text: 'Can we ship the pricing page before Friday?' },
-  { who: 'Ben', voice: 2, text: 'Yes, if design signs off on the table today.' },
-  { who: 'You', voice: 3, text: 'I will send them the draft after this call.' },
+const title = 'Undertalk: private AI meeting notes that stay on your computer';
+const description = SITE.description;
+
+const schema = [
+  {
+    '@type': 'SoftwareApplication',
+    name: SITE.name,
+    description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Linux, macOS, Windows',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    license: links.license,
+    url: new URL('/', Astro.site).href,
+    downloadUrl: new URL('/download', Astro.site).href,
+    ...(latest ? { softwareVersion: latest.tag.replace(/^v/, '') } : {}),
+    publisher: { '@id': new URL('/#org', Astro.site).href },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const tools = [
+  'Google Calendar',
+  'iCal feeds',
+  'Obsidian',
+  'Notion',
+  'Linear',
+  'Markdown',
+  'PDF',
+  'Webhooks',
+  'MCP server',
 ];
 ---
 
-<Base title={title} description={description}>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Local-first meeting notes</p>
-        <h1>Meeting notes that never leave your computer.</h1>
-        <p class="lead">
-          Undertalk records both sides of any call, transcribes it on your machine and tells you who said
-          what. Then it writes the summary with the AI model you choose.
+<Base title={title} description={description} schema={schema}>
+  <Tape />
+
+  <div class="run">
+  <p class="works">
+    Works with <strong>Zoom</strong>, <strong>Google Meet</strong>, <strong>Microsoft Teams</strong>, <strong>Discord</strong>
+    and anything else that plays sound. In the room, too.
+  </p>
+
+  <Fold id="input" print="both sides no bot" time="00:12:04" labelledby="input-h">
+    <h2 id="input-h">Both sides of the call. No bot in it.</h2>
+    <p>
+      Undertalk records your microphone as <em>Me</em> and your computer’s sound as <em>Them</em>, as two separate
+      channels. Nothing joins the meeting, so the call stays exactly as your client expects it.
+    </p>
+    <ul class="points">
+      <li>Works with any call app, in-person meetings, and recordings you already have</li>
+      <li>A live transcript while you talk, with echo removal and pause when you need it</li>
+      <li>Detects meetings from your calendar and the call window, and can start on its own</li>
+    </ul>
+    <a class="proof" href={links.readmeFeatures} rel="noopener"><span>How capture works, in the source</span></a>
+
+    <div slot="demo" class="channels" aria-label="Two input channels">
+      <div class="channel">
+        <p class="ch-name"><b>Me</b><span>Microphone</span></p>
+        <div class="level" style="--l: 0.72" aria-hidden="true"><i></i></div>
+        <p class="ch-line"><span style="color: var(--spk-1-ink)">You</span> Agreed. I will redraft clause four.</p>
+      </div>
+      <div class="channel">
+        <p class="ch-name"><b>Them</b><span>Computer sound: Zoom, Meet, Teams, Discord…</span></p>
+        <div class="level" style="--l: 0.56" aria-hidden="true"><i></i></div>
+        <p class="ch-line">
+          <span style="color: var(--spk-2-ink)">Marta</span> If the fee cap stays at eight percent, we can sign.
         </p>
-        <div class="actions">
-          <a class="btn btn-primary" href={links.download}>Download</a>
-          <a class="btn" href={links.github}>View on GitHub</a>
-        </div>
-        <p class="fine muted">Free and open source · MIT · No account · No bot joins your call</p>
+        <p class="ch-line">
+          <span style="color: var(--spk-4-ink)">Daniel</span> I need the cap written into clause four.
+        </p>
       </div>
-
-      <figure class="transcript" aria-label="Example of a live transcript with speaker names">
-        <figcaption><span class="live" aria-hidden="true"></span> Live transcript</figcaption>
-        <ol>
-          {
-            lines.map((l) => (
-              <li>
-                <span class={`who v${l.voice}`}>{l.who}</span>
-                <span>{l.text}</span>
-              </li>
-            ))
-          }
-        </ol>
-        <p class="stays">Audio stays on this computer</p>
-      </figure>
-    </div>
-  </section>
-
-  <section class="works">
-    <div class="wrap">
-      <p class="muted">
-        Works with Zoom, Google Meet, Microsoft Teams, Discord and anything that plays sound.
+      <p class="channels-foot">
+        <span class="no-bot">Participants in the call: 3. Bots: 0.</span>
       </p>
     </div>
-  </section>
+  </Fold>
 
-  <section id="how" class="section">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li>
-          <h3>Type your notes</h3>
-          <p class="muted">Write as little or as much as you like during the call.</p>
-        </li>
-        <li>
-          <h3>Record the call</h3>
-          <p class="muted">Your microphone and your computer's sound, as two separate channels.</p>
-        </li>
-        <li>
-          <h3>Get notes that know who spoke</h3>
-          <p class="muted">An overview, key points, decisions and action items with owners and dates.</p>
-        </li>
-      </ol>
+  <Fold id="names" print="every line has a name" time="00:14:02" labelledby="names-h">
+    <h2 id="names-h">Every line comes with a name.</h2>
+    <p>
+      Voice prints tell people apart while they talk. Name a voice once and Undertalk recognises it in your next meeting.
+      After you press Stop, it listens again for pitch and timbre and fixes the lines it was unsure of.
+    </p>
+    <ul class="points">
+      <li>One click turns “Speaker 2” into Daniel, in this meeting and the next</li>
+      <li>Talk time, words per minute and questions asked, for each person</li>
+      <li>Can also take names from the Meet, Teams, Zoom or Discord window (early support)</li>
+    </ul>
+    <a class="proof" href={links.docMeetingNames} rel="noopener"><span>Names from the call: what works today</span></a>
+    <Speakers slot="demo" />
+  </Fold>
+
+  <Fold id="notes" print="notes you can send" time="00:31:40" labelledby="notes-h">
+    <h2 id="notes-h">Notes you can send before your next call.</h2>
+    <p>
+      Your own notes and the transcript become an overview, the decisions taken and the action items, each with an
+      owner and a date. Templates keep every client file in the same shape.
+    </p>
+    <ul class="points">
+      <li>Every decision quotes the words it rests on, checked against the transcript</li>
+      <li>Action items with owners and due dates, ready to tick off or send to Linear</li>
+      <li>Export to Markdown or PDF, or straight into Notion and Obsidian</li>
+    </ul>
+    <FileNote slot="demo" />
+  </Fold>
+
+  <Fold id="ask" print="find what was said" labelledby="ask-h">
+    <h2 id="ask-h">Find what was said, not what you remember.</h2>
+    <p>
+      Ask about every meeting in plain words. Answers show the meetings and lines they came from, so you can check them
+      before you rely on them.
+    </p>
+    <ul class="points">
+      <li>Questions across all meetings and your notes, with sources you can open</li>
+      <li>Ctrl K finds the exact quote, the person and the moment in the call</li>
+      <li>Topics, a glossary and a people directory connect your meetings</li>
+    </ul>
+    <AskDemo slot="demo" />
+  </Fold>
+
+  <Fold id="output" print="only what you send" paper labelledby="output-h">
+    <h2 id="output-h">The only thing that leaves is what you send.</h2>
+    <p>
+      Recording, transcription and speaker recognition all run on your computer. The only text that ever leaves goes to
+      the AI server you choose, and with a local model such as <a href={links.ollama} rel="noopener">Ollama</a>,
+      nothing leaves at all.
+    </p>
+    <a class="proof" href="/privacy"><span>Read the full privacy details</span></a>
+    <Output slot="demo" />
+  </Fold>
+
+  <Fold id="tools" print="where your work lives" labelledby="tools-h">
+    <h2 id="tools-h">Your notes go where your work already lives.</h2>
+    <p>
+      Undertalk reads your calendar to know which meeting is which, and sends notes to the tools you keep client work
+      in. Reading a vault or a folder never changes it.
+    </p>
+    <ul class="tools" aria-label="Works with these tools">
+      {tools.map((t) => <li>{t}</li>)}
+    </ul>
+    <a class="proof" href={links.docIntegrations} rel="noopener"><span>Every integration, documented</span></a>
+  </Fold>
+
+  <Fold id="open" print="read the code" labelledby="open-h">
+    <h2 id="open-h">Don’t take our word for it. Read the code.</h2>
+    <p>
+      Undertalk is open source under the MIT licence. Every claim on this page links to the code or document that
+      proves it. The installers are not signed yet, so macOS and Windows ask you to confirm the first start; each
+      release explains how.
+    </p>
+    <div class="open-keys">
+      <a class="key" href={links.github} rel="noopener">View the source <Icon name="external" /></a>
+      <a class="key" href="/changelog">Release notes</a>
+    </div>
+  </Fold>
+
+  <Fold id="faq" print="questions before installing" labelledby="faq-h">
+    <h2 id="faq-h">Questions people ask before installing</h2>
+    <Faq slot="demo" />
+  </Fold>
+
+  <section class="close" aria-labelledby="close-h">
+    <h2 id="close-h">Your next call can stay in the room.</h2>
+    <p>Free for Linux, macOS and Windows. No account, no bot, no cloud.</p>
+    <div class="close-keys">
+      <DownloadKey />
+      <a class="key" href="/features">See every feature</a>
     </div>
   </section>
-
-  <section id="features" class="section">
-    <div class="wrap">
-      <h2>Built for real calls</h2>
-      <div class="cards">
-        <article>
-          <h3>Knows who spoke</h3>
-          <p class="muted">Voice prints, names read from the call itself, and voices remembered across meetings.</p>
-        </article>
-        <article>
-          <h3>Your notes, enhanced</h3>
-          <p class="muted">Templates turn your notes and the transcript into a clear summary.</p>
-        </article>
-        <article>
-          <h3>Ask anything</h3>
-          <p class="muted">Ask AI across every meeting. Answers cite the meeting they came from.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="privacy" class="section privacy">
-    <div class="wrap">
-      <h2>Audio never leaves your computer.</h2>
-      <p class="lead">
-        Only text goes to the AI server you configure. With a local model like Ollama, nothing leaves at
-        all.
-      </p>
-    </div>
-  </section>
+  </div>
 </Base>
 
 <style>
-  .hero {
-    padding: 72px 0 48px;
+  /* The tape keeps running down the left edge, from the hero to the close,
+     and ends in a cut. Everything below the hero sits on it. */
+  .run {
+    --spine: 150px;
+    position: relative;
+    max-width: 1360px;
+    margin-inline: auto;
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 48px;
-    align-items: center;
+  .run::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: -22px;
+    left: 0;
+    width: var(--spine);
+    background: var(--paper);
+    border-inline: 1px solid var(--crease);
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 22px 22px repeat-x;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 22px 22px repeat-x;
   }
 
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--private);
+  .run :global(.spine-print) {
+    z-index: 2;
   }
 
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--private);
-  }
-
-  .lead {
-    font-size: 1.15rem;
-    color: var(--muted);
-    max-width: 38rem;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 28px 0 16px;
-  }
-
-  .fine {
-    font-size: 0.9rem;
-  }
-
-  .transcript {
-    margin: 0;
-    padding: 20px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-
-  .transcript figcaption {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .live {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--live);
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    50% {
-      opacity: 0.35;
+  @media (min-width: 1360px) {
+    .run::after {
+      border-left: 1px solid var(--crease);
     }
   }
 
-  .transcript ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 12px;
-  }
-
-  .transcript li {
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    gap: 12px;
-  }
-
-  .who {
-    font-weight: 600;
-  }
-
-  .v1 {
-    color: var(--voice-1);
-  }
-
-  .v2 {
-    color: var(--voice-2);
-  }
-
-  .v3 {
-    color: var(--voice-3);
-  }
-
-  .stays {
-    margin: 16px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    font-size: 0.85rem;
-    color: var(--private);
+  @media (max-width: 900px) {
+    .run {
+      --spine: 14px;
+    }
   }
 
   .works {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 20px 0;
-    text-align: center;
+    padding: 28px clamp(20px, 3vw, 40px) clamp(48px, 7vw, 80px) calc(var(--spine) + clamp(24px, 4vw, 56px));
+    font-size: 1.05rem;
+    color: var(--ink-2);
   }
 
-  .works p {
-    margin: 0;
+  .works strong {
+    color: var(--ink);
   }
 
-  .section {
-    padding: 80px 0 0;
+  /* INPUT demo: two channels on paper. */
+  .channels {
+    display: grid;
+    gap: 12px;
   }
 
-  .steps {
+  .channel {
+    background: var(--paper);
+    border: 1px solid var(--crease);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .ch-name {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .ch-name b {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .ch-name span {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .level {
+    height: 8px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(to right, var(--ground-2) 0 6px, transparent 6px 8px);
+    overflow: hidden;
+  }
+
+  .level i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: repeating-linear-gradient(to right, var(--violet) 0 6px, transparent 6px 8px);
+    transform-origin: left;
+    transform: scaleX(var(--l));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .level i {
+      animation: level 1.6s steps(6) infinite alternate;
+    }
+
+    .channel + .channel .level i {
+      animation-duration: 2.1s;
+    }
+
+    @keyframes level {
+      from {
+        transform: scaleX(calc(var(--l) * 0.45));
+      }
+      to {
+        transform: scaleX(var(--l));
+      }
+    }
+  }
+
+  .ch-line {
+    font-size: 1rem;
+  }
+
+  .ch-line span {
+    font-family: var(--font-display);
+    font-weight: 750;
+    margin-right: 8px;
+  }
+
+  .channels-foot {
+    font-family: var(--font-tape);
+    font-stretch: 85%;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-left: 4px;
+  }
+
+  /* FILES: the tools as a typeset index, not a logo wall. */
+  .tools {
     list-style: none;
-    counter-reset: step;
+    margin: 8px 0 0;
     padding: 0;
-    margin: 32px 0 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .steps li {
-    counter-increment: step;
-  }
-
-  .steps li::before {
-    content: counter(step);
-    display: inline-grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--brand-soft);
-    color: var(--brand);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    font-family: var(--font-display);
     font-weight: 700;
-    margin-bottom: 12px;
+    font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    max-width: 30ch;
   }
 
-  .cards {
+  .tools li:not(:last-child)::after {
+    content: '/';
+    margin: 0 0.4em;
+    color: var(--violet-line);
+    font-weight: 400;
+  }
+
+  .open-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Close: the tape's last fold, in paper, where the strip is cut. */
+  .close {
+    position: relative;
+    border-block: 1px solid var(--crease);
+    background: var(--paper);
+    padding: clamp(56px, 8vw, 112px) clamp(20px, 3vw, 40px) clamp(56px, 8vw, 104px)
+      calc(var(--spine) + clamp(24px, 4vw, 56px));
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 32px;
+    gap: 18px;
   }
 
-  .cards article {
-    padding: 24px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+  .close h2 {
+    max-width: 16ch;
+    font-size: clamp(2.3rem, 5.2vw, 4.4rem);
   }
 
-  .privacy .wrap {
-    padding: 56px var(--gutter);
-    background: var(--brand-soft);
-    border-radius: var(--radius);
+  .close p {
+    font-size: 1.15rem;
+    color: var(--ink-2);
   }
 
-  @media (max-width: 860px) {
-    .hero-grid,
-    .steps,
-    .cards {
-      grid-template-columns: 1fr;
-    }
-
-    .hero {
-      padding-top: 40px;
-    }
+  .close-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
   }
 </style>

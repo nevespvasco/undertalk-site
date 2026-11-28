@@ -1,57 +1,104 @@
 ---
+import Logo from './Logo.astro';
 import { links } from '../lib/links';
-
-const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="wrap row">
-    <p class="muted">
-      Undertalk is free and open source under the MIT licence. Your meetings stay on your computer.
-    </p>
-    <nav aria-label="Footer">
-      <a href={links.download}>Download</a>
-      <a href={links.github}>GitHub</a>
-      <a href={links.releases}>Releases</a>
+  <div class="wrap grid">
+    <div class="sign">
+      <a class="brand" href="/" aria-label="Undertalk, home"><Logo size={24} /> <span>undertalk</span></a>
+      <p class="muted">Meeting notes that stay on your computer. Free and open source under the MIT licence.</p>
+    </div>
+    <nav aria-label="Product">
+      <p class="head">Product</p>
+      <a href="/features">Features</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/download">Download</a>
+      <a href="/changelog">Changelog</a>
     </nav>
-    <p class="muted small">© {year} Undertalk</p>
+    <nav aria-label="Source">
+      <p class="head">Source</p>
+      <a href={links.github} rel="noopener">GitHub</a>
+      <a href={links.docs} rel="noopener">Documentation</a>
+      <a href={links.license} rel="noopener">MIT licence</a>
+      <a href={links.issues} rel="noopener">Report a problem</a>
+    </nav>
+    <nav aria-label="Site">
+      <p class="head">This site</p>
+      <a href="/legal">Legal and site privacy</a>
+      <p class="muted small">No cookies. No tracking.</p>
+    </nav>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--line);
-    margin-top: 96px;
-    padding: 40px 0;
+    margin-top: clamp(80px, 10vw, 140px);
+    border-top: 1px solid var(--crease);
+    background: var(--paper);
+    padding: 48px 0 56px;
   }
 
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 32px;
-    align-items: baseline;
+  .grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 32px;
   }
 
-  .row p {
-    margin: 0;
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.035em;
+    margin-bottom: 12px;
+  }
+
+  .sign p {
+    max-width: 34ch;
+    font-size: 0.95rem;
   }
 
   nav {
-    display: flex;
-    gap: 20px;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .head {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
   }
 
   nav a {
-    color: var(--muted);
+    color: var(--ink-2);
     text-decoration: none;
+    font-size: 0.95rem;
+    width: fit-content;
   }
 
   nav a:hover {
-    color: var(--ink);
+    color: var(--violet);
+    text-decoration: underline;
   }
 
   .small {
-    font-size: 0.85rem;
-    margin-left: auto;
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .sign {
+      grid-column: 1 / -1;
+    }
   }
 </style>

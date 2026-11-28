@@ -1,0 +1,203 @@
+---
+// The notes the sample call produces, as a file note on paper.
+// Decisions quote the line they rest on and link to it on this page.
+---
+
+<figure class="note">
+  <header>
+    <h3>Fee review with Marta and Daniel</h3>
+    <p class="meta">File note · 4 people · 31 min · recorded and summarised on this computer</p>
+  </header>
+
+  <section aria-label="Overview">
+    <p class="h">Overview</p>
+    <p>
+      The client will sign this quarter if the eight percent fee cap is written into clause four. The revised schedule
+      and the new wording go out by Friday.
+    </p>
+  </section>
+
+  <section aria-label="Decisions">
+    <p class="h">Decisions</p>
+    <ul class="decisions">
+      <li>
+        Fee cap goes into clause four, not a side letter.
+        <a href="#line-2"><q>I need the cap written into clause four</q> Daniel, 00:14:11</a>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-label="Action items">
+    <p class="h">Action items</p>
+    <ul class="actions">
+      <li>
+        <label><input type="checkbox" /> <span>Redraft clause four and send it</span></label>
+        <span class="owner" style="--c: var(--spk-1-ink)">You</span><span class="due">Fri</span>
+      </li>
+      <li>
+        <label><input type="checkbox" /> <span>Revised fee schedule</span></label>
+        <span class="owner" style="--c: var(--spk-5-ink)">Priya</span><span class="due">Thu</span>
+      </li>
+      <li>
+        <label><input type="checkbox" /> <span>Confirm start date with the board</span></label>
+        <span class="owner" style="--c: var(--spk-1-ink)">You</span><span class="due">after approval</span>
+      </li>
+    </ul>
+  </section>
+  <figcaption class="muted">Sample notes from the fictional call above. Tick an item to try it.</figcaption>
+</figure>
+
+<style>
+  .note {
+    margin: 0;
+    background: var(--paper);
+    border: 1px solid var(--crease);
+    border-radius: var(--radius);
+    padding: clamp(20px, 3vw, 36px);
+    display: grid;
+    gap: 22px;
+    /* Ruled like a file pad: lines every 28px, very faint. */
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 27px,
+      color-mix(in srgb, var(--rule) 70%, transparent) 27px 28px
+    );
+  }
+
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 14px;
+  }
+
+  h3 {
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+  }
+
+  .meta {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .h {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 0.98rem;
+    margin-bottom: 8px;
+  }
+
+  section > p:not(.h) {
+    color: var(--ink-2);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .decisions li {
+    display: grid;
+    gap: 4px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .decisions a {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .decisions a q {
+    color: var(--violet);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .actions li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  input {
+    appearance: none;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 1.5px solid var(--field, var(--crease));
+    border-radius: 5px;
+    background: var(--paper);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out);
+  }
+
+  input::after {
+    content: '';
+    width: 10px;
+    height: 5px;
+    border: solid var(--violet-ink);
+    border-width: 0 0 2px 2px;
+    rotate: -45deg;
+    translate: 0 -1px;
+    scale: 0;
+    transition: scale 160ms var(--ease-step);
+  }
+
+  input:checked {
+    background: var(--violet);
+    border-color: var(--violet);
+  }
+
+  input:checked::after {
+    scale: 1;
+  }
+
+  input:checked + span {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--violet);
+  }
+
+  span {
+    transition: color 200ms var(--ease-out);
+  }
+
+  .owner {
+    color: var(--c);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .due {
+    font-family: var(--font-tape);
+    font-stretch: 85%;
+    font-size: 0.75rem;
+    color: var(--muted);
+    min-width: 3rem;
+    text-align: right;
+  }
+
+  figcaption {
+    font-size: 0.85rem;
+  }
+</style>

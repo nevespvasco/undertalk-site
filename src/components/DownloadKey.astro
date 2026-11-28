@@ -1,0 +1,42 @@
+---
+// The one main action. It names the visitor's system once the page knows it,
+// and goes to that system's section of the download page.
+import Icon from './Icon.astro';
+
+interface Props {
+  compact?: boolean;
+  label?: string;
+}
+const { compact = false, label = 'Download' } = Astro.props;
+---
+
+<a class:list={['key', 'key-main', 'dl-key', { compact }]} href="/download" data-dl-key>
+  <Icon name="download" />
+  <span data-dl-label>{label}</span>
+</a>
+
+<script>
+  const ua = navigator.userAgent;
+  const os = /Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua) && navigator.maxTouchPoints < 2
+    ? { id: 'mac', name: 'macOS' }
+    : /Windows/.test(ua)
+      ? { id: 'windows', name: 'Windows' }
+      : /Linux/.test(ua) && !/Android/.test(ua)
+        ? { id: 'linux', name: 'Linux' }
+        : null;
+  if (os) {
+    for (const key of document.querySelectorAll<HTMLAnchorElement>('[data-dl-key]')) {
+      key.href = `/download#${os.id}`;
+      const label = key.querySelector('[data-dl-label]');
+      if (label && !key.classList.contains('compact')) label.textContent = `Download for ${os.name}`;
+    }
+  }
+</script>
+
+<style>
+  .compact {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 0.96rem;
+  }
+</style>

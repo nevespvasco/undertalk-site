@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { links } from '../lib/links';
+import { getLatest, pickDownloads, formatSize, formatDate, type Asset } from '../lib/release';
+
+const latest = await getLatest();
+const d = latest ? pickDownloads(latest.assets) : undefined;
+const fallback = links.latest;
+
+interface Choice {
+  label: string;
+  hint: string;
+  asset?: Asset;
+}
+interface System {
+  id: 'linux' | 'mac' | 'windows';
+  name: string;
+  choices: Choice[];
+  needs: string[];
+  first: string;
+  ollama: string[];
+}
+
+const systems: System[] = [
+  {
+    id: 'linux',
+    name: 'Linux',
+    choices: [
+      { label: '.AppImage', hint: 'Any distribution', asset: d?.linux.appimage },
+      { label: '.deb', hint: 'Debian, Ubuntu and friends', asset: d?.linux.deb },
+    ],
+    needs: ['PipeWire (pw-record, pw-dump) to record', 'Optional: xclip or wl-clipboard for dictation paste'],
+    first: 'Make the AppImage executable, or install the .deb with your package manager.',
+    ollama: ['curl -fsSL https://ollama.com/install.sh | sh', 'ollama pull llama3.2'],
+  },
+  {
+    id: 'mac',
+    name: 'macOS',
+    choices: [
+      { label: 'Apple silicon', hint: '.dmg for M-series Macs', asset: d?.mac.arm },
+      { label: 'Intel', hint: '.dmg for Intel Macs', asset: d?.mac.intel },
+    ],
+    needs: ['macOS 13 or newer', 'Microphone permission', 'Recommended: System Audio Recording permission'],
+    first: 'The app is not signed yet, so macOS warns on first start. The release notes show how to open it.',
+    ollama: ['brew install ollama', 'brew services start ollama', 'ollama pull llama3.2'],
+  },
+  {
+    id: 'windows',
+    name: 'Windows',
+    choices: [
+      { label: 'Installer', hint: 'Setup .exe', asset: d?.windows.setup },
+      { label: 'Portable', hint: 'Runs without installing', asset: d?.windows.portable },
+    ],
+    needs: ['Microphone access for desktop apps'],
+    first: 'The app is not signed yet. If SmartScreen warns, choose More info, then Run anyway.',
+    ollama: ['winget install Ollama.Ollama', 'ollama pull llama3.2'],
+  },
+];
+---
+
+<Base
+  title="Download Undertalk for Linux, macOS and Windows"
+  description="Download Undertalk, the private AI meeting notepad: .AppImage and .deb for Linux, .dmg for macOS, installer or portable .exe for Windows. Free and open source."
+>
+  <PageHead title="Download Undertalk">
+    <p>
+      Free for Linux, macOS and Windows. No account, nothing to sign up for.
+      {
+        latest ? (
+          <>
+            Latest version <strong>{latest.tag}</strong>, released {formatDate(latest.date)}.
+          </>
+        ) : (
+          <>The latest installers are on the releases page.</>
+        )
+      }
+    </p>
+  </PageHead>
+
+  <div class="wrap">
+    <div class="systems">
+      {
+        systems.map((s) => (
+          <section id={s.id} class="system" aria-labelledby={`${s.id}-h`}>
+            <h2 id={`${s.id}-h`}>{s.name}</h2>
+            <div class="choices">
+              {s.choices.map((c, i) => (
+                <a
+                  class:list={['key', { 'key-main': i === 0 }]}
+                  href={c.asset?.url ?? fallback}
+                  rel="noopener"
+                >
+                  <Icon name="download" />
+                  <span class="c-text">
+                    <span>{c.label}</span>
+                    <small>{c.asset ? `${c.hint} · ${formatSize(c.asset.size)}` : c.hint}</small>
+                  </span>
+                </a>
+              ))}
+            </div>
+            <p class="first">{s.first}</p>
+            <h3>What it needs</h3>
+            <ul>
+              {s.needs.map((n) => (
+                <li>{n}</li>
+              ))}
+            </ul>
+            <h3>Add a local AI (optional)</h3>
+            <pre><code>{s.ollama.join('\n')}</code></pre>
+          </section>
+        ))
+      }
+    </div>
+
+    <section class="after prose" aria-labelledby="after-h">
+      <h2 id="after-h">After you install</h2>
+      <ol>
+        <li>Open Undertalk. A setup check lists anything this computer is missing, with the fix for each item.</li>
+        <li>In Settings, under Audio and transcription, download a speech model. The voice model for speaker recognition comes with it.</li>
+        <li>
+          In Settings, under AI, point Undertalk at your AI server and press test. With Ollama running, the defaults already
+          work.
+        </li>
+      </ol>
+      <p>
+        {d?.checksums && <><a href={d.checksums.url} rel="noopener">SHA-256 checksums</a> for every file · </>}
+        <a href={links.releases} rel="noopener">All releases</a> ·
+        <a href={links.readmeQuickStart} rel="noopener">Build from source</a>
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .systems {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .system {
+    background: var(--paper);
+    border: 1px solid var(--crease);
+    border-radius: var(--radius);
+    padding: clamp(20px, 2.6vw, 30px);
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+
+  .system:target {
+    border-color: var(--violet);
+    box-shadow: 0 0 0 4px var(--violet-soft);
+  }
+
+  h2 {
+    font-size: 1.9rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+    margin-top: 6px;
+  }
+
+  .choices {
+    display: grid;
+    gap: 10px;
+  }
+
+  .choices .key {
+    justify-content: flex-start;
+    min-height: 60px;
+    padding: 10px 16px;
+  }
+
+  .c-text {
+    display: grid;
+    text-align: left;
+    line-height: 1.25;
+  }
+
+  .c-text small {
+    font-family: var(--font-text);
+    font-weight: 400;
+    font-size: 0.84rem;
+    opacity: 0.85;
+  }
+
+  .first {
+    font-size: 0.95rem;
+    color: var(--ink-2);
+    background: var(--paper-fold);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 6px;
+    color: var(--ink-2);
+    font-size: 0.96rem;
+  }
+
+  pre {
+    margin: 0;
+    font-size: 0.82rem;
+  }
+
+  .after {
+    margin-top: clamp(48px, 7vw, 88px);
+  }
+
+  @media (max-width: 980px) {
+    .systems {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

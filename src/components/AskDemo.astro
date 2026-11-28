@@ -1,0 +1,117 @@
+---
+// Ask across meetings: the answer cites lines, and the citations jump to
+// those lines in the transcript on this page.
+---
+
+<figure class="ask">
+  <div class="q">
+    <span class="kbd" aria-hidden="true">Ctrl K</span>
+    <p>What did we agree with Marta about the fee cap, and who owes what?</p>
+  </div>
+  <div class="a">
+    <p>
+      The cap stays at eight percent and goes into clause four, not a side letter<a class="cite" href="#line-1"
+        >1</a
+      ><a class="cite" href="#line-2">2</a>. You redraft the clause and send it by Friday<a class="cite" href="#line-3"
+        >3</a
+      >; Priya sends the revised schedule by Thursday<a class="cite" href="#line-4">4</a>.
+    </p>
+    <ol class="sources">
+      <li><a href="#line-1">Fee review · Marta · 00:14:02</a></li>
+      <li><a href="#line-2">Fee review · Daniel · 00:14:11</a></li>
+      <li><a href="#line-3">Fee review · You · 00:14:19</a></li>
+      <li><a href="#line-4">Fee review · Priya · 00:14:27</a></li>
+    </ol>
+  </div>
+  <figcaption class="muted">Sample answer. Each number opens the line it came from.</figcaption>
+</figure>
+
+<style>
+  .ask {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .q {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 18px;
+    background: var(--paper);
+    border: 1px solid var(--violet-line);
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 4px var(--violet-soft);
+  }
+
+  .q p {
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  .kbd {
+    flex: none;
+    font-family: var(--font-tape);
+    font-stretch: 85%;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border: 1px solid var(--crease);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 2px 6px;
+  }
+
+  .a {
+    background: var(--paper);
+    border: 1px solid var(--crease);
+    border-radius: var(--radius);
+    padding: clamp(18px, 2.4vw, 26px);
+    display: grid;
+    gap: 16px;
+  }
+
+  .a > p {
+    font-size: 1.08rem;
+    line-height: 1.65;
+  }
+
+  .cite {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.35em;
+    height: 1.35em;
+    margin-left: 3px;
+    border-radius: 4px;
+    background: var(--violet-soft);
+    color: var(--violet);
+    font: 700 0.72em var(--font-tape);
+    text-decoration: none;
+    vertical-align: 0.35em;
+    transition:
+      background-color 140ms var(--ease-out),
+      color 140ms var(--ease-out);
+  }
+
+  .cite:hover {
+    background: var(--violet);
+    color: var(--violet-ink);
+  }
+
+  .sources {
+    margin: 0;
+    padding: 12px 0 0 1.4em;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    gap: 4px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .sources a {
+    color: var(--ink-2);
+  }
+
+  figcaption {
+    font-size: 0.85rem;
+  }
+</style>

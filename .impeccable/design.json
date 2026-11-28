@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T20:53:36+00:00",
+  "title": "Design System: Undertalk",
+  "extensions": {
+    "colorMeta": {
+      "violet": {
+        "role": "primary",
+        "displayName": "Stroke Violet",
+        "canonical": "oklch(52.0% 0.183 286)",
+        "tonalRamp": [
+          "oklch(15% 0.051 286)",
+          "oklch(25% 0.123 286)",
+          "oklch(37% 0.150 286)",
+          "oklch(50% 0.178 286)",
+          "oklch(62% 0.161 286)",
+          "oklch(74% 0.134 286)",
+          "oklch(85% 0.110 286)",
+          "oklch(95% 0.044 286)"
+        ],
+        "dark": "#9b8cff"
+      },
+      "violet-2": {
+        "role": "primary",
+        "displayName": "Light Violet",
+        "dark": "#b3a8ff"
+      },
+      "violet-ink": {
+        "role": "primary",
+        "displayName": "Violet Key Ink",
+        "dark": "#120d2e"
+      },
+      "violet-soft": {
+        "role": "primary",
+        "displayName": "Violet Wash",
+        "dark": "#262044"
+      },
+      "violet-line": {
+        "role": "primary",
+        "displayName": "Violet Hairline",
+        "dark": "#3d3570"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Lavender Ground",
+        "canonical": "oklch(96.7% 0.009 293)",
+        "tonalRamp": [
+          "oklch(15% 0.003 293)",
+          "oklch(25% 0.003 293)",
+          "oklch(37% 0.003 293)",
+          "oklch(50% 0.004 293)",
+          "oklch(62% 0.005 293)",
+          "oklch(74% 0.007 293)",
+          "oklch(85% 0.008 293)",
+          "oklch(95% 0.005 293)"
+        ],
+        "dark": "#0e0e14"
+      },
+      "ground-2": {
+        "role": "neutral",
+        "displayName": "Lavender Ground 2",
+        "dark": "#14141c"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Tape Paper",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.003 90)",
+          "oklch(25% 0.003 90)",
+          "oklch(37% 0.003 90)",
+          "oklch(50% 0.003 90)",
+          "oklch(62% 0.003 90)",
+          "oklch(74% 0.003 90)",
+          "oklch(85% 0.003 90)",
+          "oklch(95% 0.003 90)"
+        ],
+        "dark": "#1a1a24"
+      },
+      "paper-fold": {
+        "role": "neutral",
+        "displayName": "Folded Paper",
+        "dark": "#181821"
+      },
+      "crease": {
+        "role": "neutral",
+        "displayName": "Crease",
+        "canonical": "oklch(89.9% 0.026 293)",
+        "tonalRamp": [
+          "oklch(15% 0.003 293)",
+          "oklch(25% 0.006 293)",
+          "oklch(37% 0.009 293)",
+          "oklch(50% 0.014 293)",
+          "oklch(62% 0.017 293)",
+          "oklch(74% 0.021 293)",
+          "oklch(85% 0.024 293)",
+          "oklch(95% 0.012 293)"
+        ],
+        "dark": "#31313f"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "dark": "#262633"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(22.7% 0.029 290)",
+        "tonalRamp": [
+          "oklch(15% 0.013 290)",
+          "oklch(25% 0.028 290)",
+          "oklch(37% 0.024 290)",
+          "oklch(50% 0.019 290)",
+          "oklch(62% 0.015 290)",
+          "oklch(74% 0.011 290)",
+          "oklch(85% 0.007 290)",
+          "oklch(95% 0.004 290)"
+        ],
+        "dark": "#ecebf4"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "dark": "#cfcde0"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "dark": "#9b98b0"
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Kept Green",
+        "canonical": "oklch(52.7% 0.137 150)",
+        "tonalRamp": [
+          "oklch(15% 0.038 150)",
+          "oklch(25% 0.091 150)",
+          "oklch(37% 0.111 150)",
+          "oklch(50% 0.133 150)",
+          "oklch(62% 0.122 150)",
+          "oklch(74% 0.102 150)",
+          "oklch(85% 0.084 150)",
+          "oklch(95% 0.034 150)"
+        ],
+        "dark": "#4ade80"
+      },
+      "void": {
+        "role": "tertiary",
+        "displayName": "Void Red",
+        "canonical": "oklch(54.6% 0.194 25)",
+        "tonalRamp": [
+          "oklch(15% 0.051 25)",
+          "oklch(25% 0.125 25)",
+          "oklch(37% 0.153 25)",
+          "oklch(50% 0.183 25)",
+          "oklch(62% 0.177 25)",
+          "oklch(74% 0.149 25)",
+          "oklch(85% 0.123 25)",
+          "oklch(95% 0.050 25)"
+        ],
+        "dark": "#f87171"
+      },
+      "void-soft": {
+        "role": "tertiary",
+        "displayName": "Void Wash",
+        "dark": "#331a1c"
+      },
+      "mark": {
+        "role": "tertiary",
+        "displayName": "Highlighter",
+        "canonical": "oklch(95.1% 0.092 98)",
+        "tonalRamp": [
+          "oklch(15% 0.011 98)",
+          "oklch(25% 0.023 98)",
+          "oklch(37% 0.028 98)",
+          "oklch(50% 0.042 98)",
+          "oklch(62% 0.055 98)",
+          "oklch(74% 0.069 98)",
+          "oklch(85% 0.081 98)",
+          "oklch(95% 0.046 98)"
+        ],
+        "dark": "#5b4b12"
+      },
+      "spk-1": {
+        "role": "secondary",
+        "displayName": "Speaker Violet"
+      },
+      "spk-2": {
+        "role": "secondary",
+        "displayName": "Speaker Coral"
+      },
+      "spk-3": {
+        "role": "secondary",
+        "displayName": "Speaker Amber"
+      },
+      "spk-4": {
+        "role": "secondary",
+        "displayName": "Speaker Green"
+      },
+      "spk-5": {
+        "role": "secondary",
+        "displayName": "Speaker Blue"
+      },
+      "spk-1-ink": {
+        "role": "secondary",
+        "displayName": "Speaker Ink 1",
+        "dark": "#a693ff"
+      },
+      "spk-2-ink": {
+        "role": "secondary",
+        "displayName": "Speaker Ink 2",
+        "dark": "#f59a98"
+      },
+      "spk-3-ink": {
+        "role": "secondary",
+        "displayName": "Speaker Ink 3",
+        "dark": "#f8bb4f"
+      },
+      "spk-4-ink": {
+        "role": "secondary",
+        "displayName": "Speaker Ink 4",
+        "dark": "#4fd3a6"
+      },
+      "spk-5-ink": {
+        "role": "secondary",
+        "displayName": "Speaker Ink 5",
+        "dark": "#7fb0f8"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1; hero fold H1 at clamp(2.3rem, 4.3vw, 4.1rem), 14ch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Fold headings; the closing fold runs to 4.4rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Plate titles, FAQ questions, key labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; fold copy at 1.12rem in ink-2, 46ch."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One line of subcopy under a hero or page title."
+      },
+      "tape": {
+        "displayName": "Tape",
+        "purpose": "Steno key row and stroke rows, one character per grid cell."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Timecodes, tape header, footnotes, data table column heads."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 4px var(--violet-soft)",
+        "purpose": "Flat ring on the live Ask field and a :target download plate. The only box-shadow in the system."
+      },
+      {
+        "name": "key-edge",
+        "value": "border-bottom: 3px solid var(--key-edge)",
+        "purpose": "Key depth; collapses to 1px with translateY(2px) on press."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--violet); outline-offset: 3px",
+        "purpose": "Keyboard focus on every interactive element."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Colour and opacity transitions, section entrances."
+      },
+      {
+        "name": "ease-step",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Mechanical presses: keys, chips, stamps."
+      },
+      {
+        "name": "key-press",
+        "value": "120ms ease-step",
+        "purpose": "Key drop and edge collapse."
+      },
+      {
+        "name": "reveal",
+        "value": "600ms ease-out, 14px rise, 70ms stagger",
+        "purpose": "One-step section entrance, script opt-in, none under reduced motion."
+      },
+      {
+        "name": "stamp",
+        "value": "320ms ease-step, scale 1.6 > 0.94 > 1, 140ms stagger",
+        "purpose": "VOID stamps press once on entry."
+      },
+      {
+        "name": "meter",
+        "value": "1.6s steps(6) infinite alternate",
+        "purpose": "Segmented input level meters."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-strip",
+        "value": "700px"
+      },
+      {
+        "name": "header-menu",
+        "value": "820px"
+      },
+      {
+        "name": "spine-narrow",
+        "value": "900px"
+      },
+      {
+        "name": "download-stack",
+        "value": "980px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "1080px"
+      },
+      {
+        "name": "fold-grid-shift",
+        "value": "1100px"
+      },
+      {
+        "name": "tape-max",
+        "value": "1360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main Key",
+      "kind": "button",
+      "refersTo": "key-main",
+      "description": "The one main action (Download), a violet stenotype key that presses down.",
+      "html": "<a class=\"ds-key ds-key-main\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14\"/></svg><span>Download for Linux</span></a>",
+      "css": ".ds-key{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;border:1px solid var(--crease,#dedbee);border-bottom-width:3px;background:var(--paper,#fff);color:var(--ink,#1c1a29);font-family:var(--font-display,'Schibsted Grotesk Variable',sans-serif);font-size:1.02rem;font-weight:700;text-decoration:none;cursor:pointer;transition:transform 120ms cubic-bezier(.2,0,0,1),border-bottom-width 120ms cubic-bezier(.2,0,0,1),background-color 160ms cubic-bezier(.16,1,.3,1)}.ds-key svg{width:18px;height:18px}.ds-key-main{background:var(--violet,#6450cb);color:var(--violet-ink,#fff);border-color:color-mix(in srgb,var(--violet,#6450cb) 70%,#000)}.ds-key-main:hover{background:color-mix(in srgb,var(--violet,#6450cb) 90%,#fff)}.ds-key:active{transform:translateY(2px);border-bottom-width:1px}.ds-key:focus-visible{outline:2px solid var(--violet,#6450cb);outline-offset:3px}"
+    },
+    {
+      "name": "Plain Key",
+      "kind": "button",
+      "refersTo": "key",
+      "description": "Secondary actions on paper.",
+      "html": "<a class=\"ds-key-plain\" href=\"#\">View the source</a>",
+      "css": ".ds-key-plain{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;border:1px solid var(--crease,#dedbee);border-bottom-width:3px;background:var(--paper,#fff);color:var(--ink,#1c1a29);font-family:var(--font-display,'Schibsted Grotesk Variable',sans-serif);font-size:1.02rem;font-weight:700;text-decoration:none;transition:transform 120ms cubic-bezier(.2,0,0,1),background-color 160ms cubic-bezier(.16,1,.3,1)}.ds-key-plain:hover{background:var(--paper-fold,#f7f6fc)}.ds-key-plain:active{transform:translateY(2px);border-bottom-width:1px}.ds-key-plain:focus-visible{outline:2px solid var(--violet,#6450cb);outline-offset:3px}"
+    },
+    {
+      "name": "Speaker Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Isolates one speaker's lines; swatch in the speaker colour.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\" style=\"--dot:#ef6f6c;--c:#c2413e\">Marta</button><button class=\"ds-chip\" aria-pressed=\"true\" style=\"--dot:#10b981;--c:#0b7a55\">Daniel</button>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;margin-right:8px;border-radius:999px;border:1px solid var(--crease,#dedbee);background:var(--paper,#fff);color:var(--ink,#1c1a29);font:650 .95rem var(--font-display,'Schibsted Grotesk Variable',sans-serif);cursor:pointer;transition:background-color 160ms,border-color 160ms,transform 120ms}.ds-chip::before{content:'';width:9px;height:9px;border-radius:2px;background:var(--dot)}.ds-chip:hover{background:var(--ground,#f4f3fa)}.ds-chip:active{transform:translateY(1px)}.ds-chip[aria-pressed='true']{border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--dot) 12%,var(--paper,#fff))}.ds-chip:focus-visible{outline:2px solid var(--violet,#6450cb);outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-current",
+      "description": "Sticky header links; current page in violet wash.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Features</a><a href=\"#\" aria-current=\"page\">Privacy</a><a href=\"#\">Changelog</a><a href=\"#\">GitHub</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;padding:12px;border-bottom:1px solid var(--crease,#dedbee);background:var(--ground,#f4f3fa)}.ds-nav a{padding:8px 12px;border-radius:8px;color:var(--ink-2,#3d3a52);text-decoration:none;font-weight:600;font-size:.98rem;font-family:var(--font-text,'Atkinson Hyperlegible Next Variable',sans-serif);transition:background-color 160ms}.ds-nav a:hover{background:var(--ground-2,#eceaf7)}.ds-nav a[aria-current='page']{color:var(--violet,#6450cb);background:var(--violet-soft,#efecff)}.ds-nav a:focus-visible{outline:2px solid var(--violet,#6450cb);outline-offset:3px}"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Flat paper container with a crease border; no shadow.",
+      "html": "<div class=\"ds-plate\"><p class=\"ds-plate-t\">Me</p><p>Microphone, recorded as its own channel.</p></div>",
+      "css": ".ds-plate{background:var(--paper,#fff);border:1px solid var(--crease,#dedbee);border-radius:12px;padding:20px 22px;display:grid;gap:8px;color:var(--ink-2,#3d3a52)}.ds-plate p{margin:0}.ds-plate-t{font-family:var(--font-display,'Schibsted Grotesk Variable',sans-serif);font-weight:760;font-size:1.4rem;letter-spacing:-.02em;color:var(--ink,#1c1a29)}"
+    },
+    {
+      "name": "Proof Link",
+      "kind": "custom",
+      "description": "A claim stitched to its source with a hairline leader.",
+      "html": "<a class=\"ds-proof\" href=\"#\"><span>How capture works, in the source</span></a>",
+      "css": ".ds-proof{display:inline-flex;align-items:baseline;gap:8px;font-size:.92rem;color:var(--muted,#625f79);text-decoration:none}.ds-proof::before{content:'';display:inline-block;width:22px;height:1px;background:currentColor;translate:0 -4px}.ds-proof span{color:var(--violet,#6450cb);text-decoration:underline;text-underline-offset:3px}.ds-proof:hover span{text-decoration-thickness:2px}.ds-proof:focus-visible{outline:2px solid var(--violet,#6450cb);outline-offset:3px}"
+    },
+    {
+      "name": "VOID Stamp",
+      "kind": "custom",
+      "refersTo": "stamp-void",
+      "description": "Something the product never does: struck through in a dashed slot, stamped VOID.",
+      "html": "<div class=\"ds-void\"><s>Meeting bot</s><span class=\"ds-stamp\">VOID</span></div>",
+      "css": ".ds-void{position:relative;display:inline-grid;place-items:center;min-width:168px;padding:18px 20px;margin:4px 12px 14px 0;background:var(--paper,#fff);border:1px dashed var(--crease,#dedbee);border-radius:8px;color:var(--muted,#625f79)}.ds-void s{text-decoration-thickness:1px}.ds-stamp{position:absolute;right:-6px;bottom:-10px;padding:1px 8px;border:2px solid var(--void,#c92a30);border-radius:4px;color:var(--void,#c92a30);background:color-mix(in srgb,var(--void-soft,#fdecec) 70%,transparent);font:800 .8rem var(--font-display,'Schibsted Grotesk Variable',sans-serif);letter-spacing:.12em;rotate:-8deg}"
+    },
+    {
+      "name": "Stroke Rows",
+      "kind": "custom",
+      "description": "Steno key header and violet strokes on the 23-column grid.",
+      "html": "<div class=\"ds-tape\"><div class=\"ds-row ds-keys\"><span>#</span><span>S</span><span>T</span><span>K</span><span>P</span><span>W</span><span>H</span><span>R</span><span>A</span><span>O</span><span>*</span><span>E</span><span>U</span><span>F</span><span>R</span><span>P</span><span>B</span><span>L</span><span>G</span><span>T</span><span>S</span><span>D</span><span>Z</span></div><div class=\"ds-row\"><span></span><span class=\"on\">S</span><span></span><span class=\"on\">K</span><span></span><span class=\"on\">W</span><span></span><span class=\"on\">R</span><span class=\"on\">A</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class=\"on\">T</span><span></span><span></span><span></span></div></div>",
+      "css": ".ds-tape{background:var(--paper,#fff);border:1px solid var(--crease,#dedbee);padding:12px 16px;display:inline-grid}.ds-row{display:grid;grid-template-columns:repeat(23,11px);font-family:var(--font-tape,'Martian Mono Variable',monospace);font-stretch:75%;font-size:10.5px;line-height:18px;text-align:center}.ds-keys{color:var(--muted,#625f79);border-bottom:1px solid var(--crease,#dedbee);padding-bottom:6px;margin-bottom:4px}.ds-row .on{color:var(--violet,#6450cb);font-weight:700}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "state-stays",
+      "description": "Where data goes: stays here, or your choice.",
+      "html": "<span class=\"ds-state ds-stays\">Stays here</span> <span class=\"ds-state ds-choice\">Your choice</span>",
+      "css": ".ds-state{display:inline-block;padding:4px 10px;border-radius:999px;font:700 .8rem var(--font-display,'Schibsted Grotesk Variable',sans-serif)}.ds-stays{color:var(--ok,#15803d);background:color-mix(in srgb,var(--ok,#15803d) 12%,var(--paper,#fff))}.ds-choice{color:var(--violet,#6450cb);background:var(--violet-soft,#efecff)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Steno Tape",
+    "overview": "The site is one long stenotype tape. Speech goes in as strokes and comes out as named sentences, all on white paper folded over the app's lavender ground. The hero is a full-width strip of paper under the header, split into two folds (the offer, and a sample call printing live). Below it, the strip keeps running down the left edge of the page as a narrow spine, printing each section's heading as violet strokes on the 23-key steno grid, and is cut with a zigzag edge after the closing fold. Every section is a fold of that tape: a hairline crease on top, copy on the left, a working demo on the right.\n\nThe material is flat paper and ink. Depth comes only from stacked flat plates and hairline creases, never from shadow or colour fades. Colour is the app's own palette, pinned by the product owner: one violet that carries every stroke and the one main action, the app's speaker colours for names, a red reserved for what the product never does. Motion is mechanical: rows print, a timecode ticks, stamps press once, keys press down one step. Nothing drifts.\n\nDensity is calm: generous fold padding (48 to 112px), one reading path, short measures for copy (46ch in folds, 68ch on reading pages). Claims sit next to the source that proves them, joined by a leader line.",
+    "keyCharacteristics": [
+      "A paper tape on a lavender ground; folds separated by hairline creases.",
+      "Strokes in violet on a fixed 23-column steno key grid, set in a narrow mono.",
+      "Speaker names in the app's speaker colours (darkened ink variants on paper).",
+      "What the product never does is struck through and stamped VOID in red.",
+      "Every claim stitched to its proof with a leader-line link.",
+      "Buttons are keys: a thick bottom edge that collapses when pressed."
+    ],
+    "rules": [
+      {
+        "name": "The Pinned Palette Rule",
+        "body": "Colours come from the app's own stylesheet and nowhere else. A new surface may use these tokens; it may not add a hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Violet Prints Rule",
+        "body": "Violet means \"printed by Undertalk\" or \"the action\": strokes, links, the main key, the current state. Never decorative fills or large backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Void Is Rare Rule",
+        "body": "Red appears only on VOID stamps and the recording dot. It never signals a generic error or emphasis on this site.",
+        "section": "colors"
+      },
+      {
+        "name": "The Machine Prints Mono Rule",
+        "body": "The mono face is for things a machine would print: strokes, timecodes, keyboard shortcuts, column heads of a data table. Never for headings or marketing copy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Heading Rule",
+        "body": "Fold headings stand alone as plain sentences. A section's label is printed as strokes on the spine, not as a tracked caps line above the heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Grid Rule",
+        "body": "The 23-key steno row is the column system for tape content. New folds place copy and demos on it rather than on a 12-column grid.",
+        "section": "layout"
+      },
+      {
+        "name": "The Stacked Paper Rule",
+        "body": "A surface is raised by putting it on paper with a crease border, never by a shadow. If two layers need separating, change the paper tone or add a hairline.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pattern Is Not a Gradient Rule",
+        "body": "Repeating-gradient patterns are allowed where they draw a physical thing: the segmented level meter, the faint 28px ruling of the file note, the spine's cut edge. Smooth colour fades are not.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put new homepage sections in a fold: crease on top, heading printed on the spine, copy and demo on the 23-column key grid.",
+      "Do end every factual claim with a proof link to the code or document that shows it.",
+      "Do set speaker names in the speaker ink variants (`spk-n-ink`) and keep the raw speaker colours for swatches and bars.",
+      "Do use one main violet key per region; secondary actions are plain paper keys.",
+      "Do separate layers with paper tone and 1px creases.",
+      "Do keep every animation stepped and give it a static final state under reduced motion."
+    ],
+    "donts": [
+      "Don't add drop shadows, glows or smooth colour gradients; the only ring is the flat 4px violet-wash halo.",
+      "Don't introduce colours outside the app's pinned palette.",
+      "Don't use void red for anything but VOID stamps and the recording dot.",
+      "Don't set a tracked uppercase label above a heading; the spine already prints the section.",
+      "Don't set headings or marketing copy in the mono face.",
+      "Don't build a logo wall or a grid of equal feature cards for tools or features; tools are a typeset index separated by violet-line slashes.",
+      "Don't use drift, parallax or looping decorative motion."
+    ]
+  }
+}

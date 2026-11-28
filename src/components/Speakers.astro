@@ -1,0 +1,255 @@
+---
+// Signature interaction: pick a person and only their lines stay lit.
+import { CALL, SPEAKERS } from '../lib/site';
+
+const total = CALL.reduce((n, l) => n + l.text.length, 0);
+const stats = SPEAKERS.map((s) => {
+  const mine = CALL.filter((l) => l.who === s.id);
+  const share = Math.round((mine.reduce((n, l) => n + l.text.length, 0) / total) * 100);
+  return { ...s, turns: mine.length, share };
+});
+// Who-spoke-when bar, from the line order and length.
+let offset = 0;
+const timeline = CALL.map((l) => {
+  const w = (l.text.length / total) * 100;
+  const seg = { who: l.who, tone: SPEAKERS.find((s) => s.id === l.who)!.tone, left: offset, width: w };
+  offset += w;
+  return seg;
+});
+---
+
+<figure class="names" data-names>
+  <div class="chips" role="group" aria-label="Show lines from">
+    <button type="button" class="chip" aria-pressed="true" data-who="all">Everyone</button>
+    {
+      stats.map((s) => (
+        <button
+          type="button"
+          class="chip"
+          aria-pressed="false"
+          data-who={s.id}
+          data-stat={`${s.name}: ${s.share}% of talk time, ${s.turns} ${s.turns === 1 ? 'turn' : 'turns'}`}
+          style={`--c: var(--spk-${s.tone}-ink); --dot: var(--spk-${s.tone})`}
+        >
+          {s.name}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="when" aria-hidden="true">
+    {
+      timeline.map((t) => (
+        <i data-who={t.who} style={`left:${t.left}%;width:${t.width}%;background:var(--spk-${t.tone})`} />
+      ))
+    }
+  </div>
+
+  <ol class="lines" data-lines>
+    {
+      CALL.map((l, i) => {
+        const s = SPEAKERS.find((x) => x.id === l.who)!;
+        return (
+          <li id={`line-${i + 1}`} data-who={l.who} style={`--c: var(--spk-${s.tone}-ink); --dot: var(--spk-${s.tone})`}>
+            <span class="at">{l.at}</span>
+            <b>{s.name}</b>
+            <span class="text">{l.text}</span>
+          </li>
+        );
+      })
+    }
+  </ol>
+
+  <figcaption>
+    <span data-stat-out aria-live="polite">Four voices told apart, no names typed.</span>
+    <span class="muted">Sample call with fictional people.</span>
+  </figcaption>
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-names]')) {
+    const chips = [...fig.querySelectorAll<HTMLButtonElement>('.chip')];
+    const out = fig.querySelector<HTMLElement>('[data-stat-out]')!;
+    const initial = out.textContent;
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const who = chip.dataset.who!;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        if (who === 'all') {
+          delete fig.dataset.focus;
+          out.textContent = initial;
+        } else {
+          fig.dataset.focus = who;
+          out.textContent = chip.dataset.stat ?? '';
+        }
+      }),
+    );
+  }
+</script>
+
+<style>
+  .names {
+    margin: 0;
+    background: var(--paper);
+    border: 1px solid var(--crease);
+    border-radius: var(--radius);
+    padding: clamp(18px, 2.4vw, 28px);
+    display: grid;
+    gap: 18px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    --c: var(--ink);
+    --dot: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--crease);
+    background: var(--paper);
+    color: var(--ink);
+    font: 650 0.95rem var(--font-display);
+    cursor: pointer;
+    transition:
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      transform 120ms var(--ease-step);
+  }
+
+  .chip[data-who]:not([data-who='all'])::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--dot);
+  }
+
+  .chip:hover {
+    background: var(--ground);
+  }
+
+  .chip:active {
+    transform: translateY(1px);
+  }
+
+  .chip[aria-pressed='true'] {
+    border-color: var(--c);
+    color: var(--c);
+    background: color-mix(in srgb, var(--dot) 12%, var(--paper));
+  }
+
+  .chip[data-who='all'][aria-pressed='true'] {
+    border-color: var(--violet);
+    color: var(--violet);
+    background: var(--violet-soft);
+  }
+
+  .when {
+    position: relative;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--ground-2);
+    overflow: hidden;
+  }
+
+  .when i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-right: 2px solid var(--paper);
+    transition: opacity 240ms var(--ease-out);
+  }
+
+  .lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .lines li {
+    display: grid;
+    grid-template-columns: 4.6rem 4.6rem 1fr;
+    gap: 10px;
+    align-items: baseline;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    transition:
+      opacity 240ms var(--ease-out),
+      background-color 240ms var(--ease-out);
+  }
+
+  .lines li:target {
+    background: var(--mark);
+  }
+
+  .at {
+    font-family: var(--font-tape);
+    font-stretch: 85%;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .lines b {
+    color: var(--c);
+    font-family: var(--font-display);
+    font-weight: 750;
+  }
+
+  .text {
+    color: var(--ink);
+  }
+
+  [data-focus] .lines li {
+    opacity: 0.26;
+  }
+
+  [data-focus] .when i {
+    opacity: 0.2;
+  }
+
+  [data-focus='you'] .lines li[data-who='you'],
+  [data-focus='marta'] .lines li[data-who='marta'],
+  [data-focus='daniel'] .lines li[data-who='daniel'],
+  [data-focus='priya'] .lines li[data-who='priya'] {
+    opacity: 1;
+    background: color-mix(in srgb, var(--dot) 9%, var(--paper));
+  }
+
+  [data-focus='you'] .when i[data-who='you'],
+  [data-focus='marta'] .when i[data-who='marta'],
+  [data-focus='daniel'] .when i[data-who='daniel'],
+  [data-focus='priya'] .when i[data-who='priya'] {
+    opacity: 1;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .lines li {
+      grid-template-columns: 4.2rem 1fr;
+    }
+
+    .lines .text {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

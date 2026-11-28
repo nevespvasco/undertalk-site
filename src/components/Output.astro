@@ -1,0 +1,252 @@
+---
+// The OUTPUT fold: where each kind of data goes, and what never happens,
+// stamped VOID. Every row links to where it can be checked.
+import { links } from '../lib/links';
+
+const rows = [
+  {
+    what: 'Audio of the call',
+    where: 'Transcribed in memory on your computer, then not kept.',
+    state: 'stays',
+    proof: links.readmePrivacy,
+  },
+  {
+    what: 'Transcript, notes and voice prints',
+    where: 'A database file on your own disk.',
+    state: 'stays',
+    proof: links.readmePrivacy,
+  },
+  {
+    what: 'The app’s own server',
+    where: 'Listens on 127.0.0.1 only, with a new token every launch.',
+    state: 'stays',
+    proof: links.srcHttp,
+  },
+  {
+    what: 'Text for summaries and answers',
+    where: 'Sent only to the AI server you choose. With a local model, nowhere.',
+    state: 'choice',
+    proof: links.readmeQuickStart,
+  },
+];
+
+const voids = ['Cloud upload', 'Account', 'Meeting bot', 'Usage tracking'];
+---
+
+<div class="output" data-reveal>
+  <table>
+    <caption class="sr-only">Where each kind of data goes</caption>
+    <thead>
+      <tr>
+        <th scope="col">What</th>
+        <th scope="col">Where it goes</th>
+        <th scope="col"><span class="sr-only">Status</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <th scope="row">{r.what}</th>
+            <td>
+              {r.where}{' '}
+              <a class="check" href={r.proof} rel="noopener">
+                Check it
+              </a>
+            </td>
+            <td>
+              <span class:list={['state', r.state]}>{r.state === 'stays' ? 'Stays here' : 'Your choice'}</span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <div class="voids">
+    <p>Things Undertalk does not have:</p>
+    <ul>
+      {
+        voids.map((v, i) => (
+          <li style={`--i:${i}`}>
+            <s>{v}</s>
+            <span class="stamp" aria-label="void">
+              VOID
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .output {
+    display: grid;
+    gap: 28px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--crease);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  thead th {
+    text-align: left;
+    font: 600 0.72rem var(--font-tape);
+    font-stretch: 80%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--crease);
+    background: var(--paper-fold);
+  }
+
+  tbody th,
+  td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    text-align: left;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tbody th {
+    font-family: var(--font-display);
+    font-weight: 700;
+    width: 32%;
+  }
+
+  td {
+    color: var(--ink-2);
+  }
+
+  .check {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .state {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font: 700 0.8rem var(--font-display);
+  }
+
+  .stays {
+    color: var(--ok);
+    background: color-mix(in srgb, var(--ok) 12%, var(--paper));
+  }
+
+  .choice {
+    color: var(--violet);
+    background: var(--violet-soft);
+  }
+
+  .voids p {
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .voids ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .voids li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 168px;
+    padding: 18px 20px;
+    background: var(--paper);
+    border: 1px dashed var(--crease);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+  }
+
+  .voids s {
+    text-decoration-thickness: 1px;
+  }
+
+  .stamp {
+    position: absolute;
+    inset: auto -6px -10px auto;
+    padding: 1px 8px;
+    border: 2px solid var(--void);
+    border-radius: 4px;
+    color: var(--void);
+    background: color-mix(in srgb, var(--void-soft) 70%, transparent);
+    font: 800 0.8rem var(--font-display);
+    letter-spacing: 0.12em;
+    rotate: -8deg;
+  }
+
+  /* The stamps press down once when the fold comes into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js:not(.still)) .output .stamp {
+      opacity: 0;
+      scale: 1.6;
+    }
+
+    :global(.js:not(.still)) .output:global(.is-in) .stamp {
+      animation: stamp 320ms var(--ease-step) forwards;
+      animation-delay: calc(500ms + var(--i) * 140ms);
+    }
+
+    @keyframes stamp {
+      60% {
+        opacity: 1;
+        scale: 0.94;
+      }
+      100% {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 16px;
+      gap: 6px 12px;
+    }
+
+    tbody th,
+    td {
+      padding: 0;
+      border: 0;
+      width: auto;
+    }
+
+    td:first-of-type {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .voids li {
+      min-width: calc(50% - 6px);
+    }
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { links } from '../lib/links';
+---
+
+<Base
+  title="Legal and site privacy | Undertalk"
+  description="The licence, the name and how this website handles visitors: no cookies, no analytics, standard hosting logs only."
+>
+  <PageHead title="Legal and site privacy">
+    <p>Short, because there is not much to say: this site collects nothing about you.</p>
+  </PageHead>
+
+  <div class="wrap">
+    <article class="prose">
+      <h2>This website</h2>
+      <ul>
+        <li>No cookies, no analytics, no advertising or tracking scripts.</li>
+        <li>Fonts and scripts are served from this site; no third-party services load when you visit.</li>
+        <li>
+          The site is hosted on Vercel, which processes standard request data (such as IP address and browser) in its
+          server logs to deliver the pages and protect them from abuse. We do not use those logs to identify visitors.
+        </li>
+        <li>Download links point to GitHub, which applies its own privacy terms when you download.</li>
+      </ul>
+
+      <h2>The app</h2>
+      <p>
+        How the app handles your recordings and notes is described on the <a href="/privacy">privacy page</a>. In short:
+        audio is transcribed on your computer and not kept, and your data lives in a file on your own disk.
+      </p>
+
+      <h2>Licence</h2>
+      <p>
+        Undertalk is free software released under the <a href={links.license} rel="noopener">MIT licence</a>. It is
+        provided as is, without warranty of any kind, as the licence states.
+      </p>
+
+      <h2>The name</h2>
+      <p>
+        Undertalk is the new name of the project published on GitHub as WhisperBrain. The repository and installers will
+        carry the new name in a coming release.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions, bugs and requests go to the <a href={links.issues} rel="noopener">project’s issue tracker</a>.
+      </p>
+    </article>
+  </div>
+</Base>

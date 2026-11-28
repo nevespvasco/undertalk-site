@@ -1,0 +1,14 @@
+---
+// The mark: a "U" drawn as an ear's curve over one fold of steno tape.
+interface Props {
+  size?: number;
+}
+const { size = 28 } = Astro.props;
+---
+
+<svg class="logo-mark" style="flex: none" viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--violet)"></rect>
+  <path d="M10 7.5v8.5a6 6 0 0 0 12 0V7.5" fill="none" stroke="var(--violet-ink)" stroke-width="3" stroke-linecap="round"
+  ></path>
+  <path d="M8 25.5h16" stroke="var(--violet-ink)" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"></path>
+</svg>
