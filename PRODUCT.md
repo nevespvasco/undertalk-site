@@ -37,7 +37,7 @@ Constraints:
 - Do not claim encryption at rest, compliance certifications (GDPR, HIPAA, SOC 2) or legal advice.
 - Dictation history is in a branch, not released: keep it off the site until it ships.
 - Present Linux, macOS and Windows as equal (user decision 2026-11-28), while the download page states truthfully that installers are unsigned.
-- Download and GitHub links point to github.com/nevespvasco/WhisperBrain until the app repository is renamed.
+- Download and GitHub links point to github.com/nevespvasco/Undertalk (renamed from WhisperBrain on 2026-11-28; GitHub redirects the old address).
 - Undecided: which transcription languages to list; the domain (undertalk.app planned, not bought); trademark search not done.
 
 ## Brand Commitments

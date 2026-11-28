@@ -48,6 +48,6 @@ npm run dev
 - **Colours, type, spacing:** `src/styles/tokens.css`.
 - **Hero animation:** `src/components/Hero.astro`.
 - **Logo:** `src/components/Logo.astro` and `public/favicon.svg`.
-- **Links to the app repository:** `src/lib/links.ts` (still `nevespvasco/WhisperBrain` until the app is renamed).
+- **Links to the app repository:** `src/lib/links.ts` (`nevespvasco/Undertalk`).
 - **Share image:** `public/og.png`, made from `src/pages/og-card.astro`.
 - **Site address:** set `SITE_URL` in Vercel when the domain changes; canonical links, the sitemap and `robots.txt` follow it.

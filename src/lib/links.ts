@@ -1,6 +1,6 @@
 // External links. The app repository keeps its old name until the rename in
 // phase 0 of the plan; change REPO here and every link follows.
-export const REPO = 'nevespvasco/WhisperBrain';
+export const REPO = 'nevespvasco/Undertalk';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const REPO_API = `https://api.github.com/repos/${REPO}`;
 
