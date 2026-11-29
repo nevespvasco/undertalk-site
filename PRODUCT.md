@@ -14,7 +14,7 @@ Secondary: developers and Linux users who want an open source, local tool; peopl
 
 ## Product Purpose
 
-Undertalk (formerly WhisperBrain, being renamed) is a desktop meeting notepad. It records both sides of a call, transcribes it on the computer, labels who said what, and turns the user's own notes plus the transcript into a summary, decisions and action items with the AI model the user chooses.
+Undertalk (formerly WhisperBrain; renamed in app version 0.9.1) is a desktop meeting notepad. It records both sides of a call, transcribes it on the computer, labels who said what, and turns the user's own notes plus the transcript into a summary, decisions and action items with the AI model the user chooses.
 
 This site exists to get the right people to download the app and to make the privacy claim believable. Success is a download, then a GitHub visit.
 
