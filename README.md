@@ -4,7 +4,7 @@ The marketing site for **Undertalk**, the private AI notepad for meetings (forme
 It records your calls, knows who said what, and turns them into notes, decisions and to-dos, all on your own computer.
 
 - Live: https://undertalk.vercel.app (moves to undertalk.app once the domain is set up)
-- Private repository. A push to `main` deploys to Vercel automatically.
+- Open source under the [MIT license](LICENSE); the Undertalk name and logo are not covered by it. A push to `main` deploys to Vercel automatically.
 
 ## The brand in one minute
 
