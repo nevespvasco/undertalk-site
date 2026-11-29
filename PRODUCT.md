@@ -31,11 +31,11 @@ Everything that touches audio happens on the user's computer: recording, transcr
 
 ## Capabilities and Constraints
 
-Confirmed and shipped (app v0.8.0): two-channel recording with live transcript; speaker recognition; summaries from templates (overview, key points, decisions, action items with owners and due dates); per-meeting chat and Ask across all meetings and notes with citations that open their source; topics, topic map, glossary, people; Ctrl K search including "who said it"; floating recorder; meeting assistant and teleprompter (off by default); Google Calendar and iCal; Obsidian/folders, Notion, Linear, webhooks; Markdown/PDF export; read-only MCP server; app lock (a lock screen, not disk encryption); English and Portuguese (pt-PT) interface.
+Confirmed and shipped (app v0.8.0): two-channel recording with live transcript; speaker recognition; summaries from templates (overview, key points, decisions, action items with owners and due dates); per-meeting chat and Ask across all meetings and notes with citations that open their source; topics, topic map, glossary, people; Ctrl K search including "who said it"; floating recorder; meeting assistant and teleprompter (off by default); Google Calendar and iCal; Obsidian/folders, Notion, Linear, webhooks; Markdown/PDF export; read-only MCP server; app lock (a lock screen, not disk encryption); English and Portuguese (pt-PT) interface. Added in v0.10.0: dictation with a searchable history and learned corrections.
 
 Constraints:
 - Do not claim encryption at rest, compliance certifications (GDPR, HIPAA, SOC 2) or legal advice.
-- Dictation history is in a branch, not released: keep it off the site until it ships.
+- Dictation (hold to talk, Dictations history, learned corrections, own words) shipped in app v0.10.0 (2026-11-29). Holding the key works only on Linux X11; elsewhere it is press / press: say so wherever hold-to-talk is mentioned.
 - Present Linux, macOS and Windows as equal (user decision 2026-11-28), while the download page states truthfully that installers are unsigned.
 - Download and GitHub links point to github.com/nevespvasco/Undertalk (renamed from WhisperBrain on 2026-11-28; GitHub redirects the old address).
 - Undecided: which transcription languages to list; the domain (undertalk.app planned, not bought); trademark search not done.

@@ -65,6 +65,17 @@ const groups: Group[] = [
     ],
   },
   {
+    id: 'dictation',
+    title: 'Dictation',
+    lead: 'Speak instead of typing, in any app.',
+    items: [
+      { name: 'Hold to talk', text: 'Hold a key and speak. Let go, and the words appear where you type.', note: 'Holding the key needs Linux on X11. Elsewhere: press to start, press again to stop.' },
+      { name: 'Everything you dictated', text: 'Kept on your computer. Search it, or ask about it.' },
+      { name: 'Learns how you speak', text: 'Fix a word, and it is right the next time.' },
+      { name: 'Your words and names', text: 'List the names and jargon you use, and they are heard.' },
+    ],
+  },
+  {
     id: 'live',
     title: 'During the call',
     lead: 'Optional and off by default.',
@@ -100,7 +111,7 @@ const groups: Group[] = [
 
 <Base
   title="Features: recording, speaker names, notes and search | Undertalk"
-  description="Everything Undertalk does: two-channel call recording, on-device transcription, speaker recognition, summaries with action items, search across meetings, and integrations."
+  description="Everything Undertalk does: two-channel call recording, on-device transcription, speaker recognition, summaries with action items, search across meetings, dictation, and integrations."
 >
   <PageHead title="Everything Undertalk does.">
     <p>All of it on your computer.</p>
