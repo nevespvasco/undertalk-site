@@ -3,7 +3,7 @@
 The marketing site for **Undertalk**, the private AI notepad for meetings (formerly WhisperBrain).
 It records your calls, knows who said what, and turns them into notes, decisions and to-dos, all on your own computer.
 
-- Live: https://undertalk-site.vercel.app (moves to undertalk.app once the domain is set up)
+- Live: https://undertalk.vercel.app (moves to undertalk.app once the domain is set up)
 - Private repository. A push to `main` deploys to Vercel automatically.
 
 ## The brand in one minute
