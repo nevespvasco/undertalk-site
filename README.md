@@ -26,6 +26,7 @@ The full design system is in [DESIGN.md](DESIGN.md); product facts and what the 
 | `/download` | Installers for Linux, macOS and Windows, read from the latest GitHub release |
 | `/changelog` | Release notes from GitHub |
 | `/legal` | Licence and site privacy |
+| `/llms.txt` | An index of the app's docs for AI agents ([llmstxt.org](https://llmstxt.org)), linking the Markdown in the app repository at the latest release |
 
 ## Run it
 
@@ -53,5 +54,6 @@ npm run dev
 - **Hero animation:** `src/components/Hero.astro`.
 - **Logo:** `src/components/Logo.astro` and `public/favicon.svg`.
 - **Links to the app repository:** `src/lib/links.ts` (`nevespvasco/Undertalk`).
+- **Docs listed for AI agents:** `src/lib/llms.ts` (served as `/llms.txt`). It only links; when a doc is added to or renamed in the app, change the list there.
 - **Share image:** `public/og.png`, made from `src/pages/og-card.astro`.
 - **Site address:** set `SITE_URL` in Vercel when the domain changes; canonical links, the sitemap and `robots.txt` follow it.
