@@ -42,6 +42,10 @@ npm run dev
 | `npm test` | Unit tests |
 | `npm run check` | Type check |
 
+## How changes land
+
+`main` takes changes only through a pull request: the `test` check (tests, type check and build, in `.github/workflows/ci.yml`) must pass and every review conversation must be resolved; force-pushing and deleting `main` are blocked. Fill in `.github/pull_request_template.md`. Dependabot proposes npm and GitHub Actions updates weekly.
+
 ## Where to change things
 
 - **Words:** each page in `src/pages/`; the sample call and the FAQ in `src/lib/site.ts`.
