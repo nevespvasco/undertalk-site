@@ -162,7 +162,7 @@ svg {
   top: 12px;
 }
 
-/* Buttons: pills. Dark is the one main action; light is everything else. */
+/* Buttons: pills. Violet is the one main action; light is everything else. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -195,6 +195,19 @@ svg {
 .btn:active {
   transform: translateY(0);
   box-shadow: var(--shadow-1);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(12 12 16 / 0.08), 0 6px 18px rgb(100 80 203 / 0.28);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: 0 2px 6px rgb(12 12 16 / 0.08), 0 12px 32px rgb(100 80 203 / 0.38);
 }
 
 .btn-dark {

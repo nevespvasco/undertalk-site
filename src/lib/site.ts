@@ -63,7 +63,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: 'What does leave my computer?',
-    a: 'Only the text you ask the AI to work on, and only to the AI you choose. With a local AI, nothing leaves at all.',
+    a: 'Only what you choose to send: text you ask a hosted AI to work on, web searches for a meeting brief you start, and notes you approve to write back to Slack, Notion or Obsidian. You see it first. With the built-in AI or a local one, nothing leaves at all.',
   },
   {
     q: 'Does a bot join my meeting?',
@@ -75,10 +75,10 @@ export const FAQ: Faq[] = [
   },
   {
     q: 'Which AI models can I use?',
-    a: 'Use a free AI that runs on your own computer, like Ollama, or a service you already trust. You decide.',
+    a: 'The AI built into Undertalk, a free one on your own computer like Ollama or LM Studio, an API key (Claude, OpenAI, Gemini, Grok, OpenRouter or Groq), or your own subscription through Claude Code, Codex or Gemini CLI. You decide.',
   },
   {
     q: 'Does it work offline?',
-    a: 'Yes. Recording, transcripts and names all work offline. Summaries work offline too with a local AI.',
+    a: 'Yes. Recording, transcripts and names all work offline. Summaries work offline too with the built-in AI or a local one.',
   },
 ];
