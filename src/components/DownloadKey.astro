@@ -10,7 +10,7 @@ interface Props {
 const { compact = false, label = 'Download' } = Astro.props;
 ---
 
-<a class:list={['btn', 'btn-dark', 'dl-key', { compact }]} href="/download" data-dl-key>
+<a class:list={['btn', 'btn-primary', 'dl-key', { compact }]} href="/download" data-dl-key>
   <span data-dl-label>{label}</span>
   <Icon name="download" />
 </a>

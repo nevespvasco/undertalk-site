@@ -6,6 +6,8 @@ import Speakers from '../components/Speakers.astro';
 import FileNote from '../components/FileNote.astro';
 import AskDemo from '../components/AskDemo.astro';
 import Output from '../components/Output.astro';
+import DayDemo from '../components/DayDemo.astro';
+import Also from '../components/Also.astro';
 import Faq from '../components/Faq.astro';
 import DownloadKey from '../components/DownloadKey.astro';
 import Icon from '../components/Icon.astro';
@@ -16,7 +18,8 @@ import { getLatest } from '../lib/release';
 const latest = await getLatest();
 
 const title = 'Undertalk: private AI meeting notes that stay on your computer';
-const description = SITE.description;
+const description =
+  'Undertalk records your calls, transcribes them on your computer and tells you who said what. A built-in AI, or the one you choose. Free, open source, and nothing joins your calls. For Linux, macOS and Windows.';
 
 const schema = [
   {
@@ -43,7 +46,7 @@ const schema = [
 ];
 
 const apps = ['Zoom', 'Google Meet', 'Microsoft Teams', 'Discord', 'Slack huddles', 'In person'];
-const tools = ['Google Calendar', 'iCal feeds', 'Obsidian', 'Notion', 'Linear', 'Markdown', 'PDF'];
+const tools = ['Google Calendar', 'iCal feeds', 'Obsidian', 'Notion', 'Linear', 'GitHub', 'Slack', 'Telegram', 'Gmail', 'Webhooks', 'Claude Code (MCP)', 'Markdown', 'PDF'];
 ---
 
 <Base title={title} description={description} schema={schema}>
@@ -61,22 +64,37 @@ const tools = ['Google Calendar', 'iCal feeds', 'Obsidian', 'Notion', 'Linear', 
 
   <Feature id="notes" labelledby="notes-h" reverse>
     <h2 id="notes-h">Notes you can send before your next call.</h2>
-    <p>A clear summary, the decisions taken and every to-do with its owner and date, ready to share.</p>
+    <p>A clear summary, the decisions taken and every to-do with its owner and date. Send each to-do to Linear, GitHub, Notion or Obsidian in one click, in the language you choose.</p>
     <FileNote slot="demo" />
   </Feature>
 
-  <Feature id="ask" labelledby="ask-h">
+  <Feature id="day" labelledby="day-h">
+    <h2 id="day-h">Your day, in one list.</h2>
+    <p>What you promised on calls, and what is waiting for you in Obsidian, GitHub and Slack. Suggestions come with the exact words they rest on, and nothing is added until you accept it.</p>
+    <DayDemo slot="demo" />
+  </Feature>
+
+  <Feature id="ask" labelledby="ask-h" reverse>
     <h2 id="ask-h">Find what was said, not what you remember.</h2>
-    <p>Ask in plain words about any past meeting. Every answer shows exactly where it came from.</p>
+    <p>Ask in plain words about any meeting or note. Every answer shows exactly where it came from.</p>
     <AskDemo slot="demo" />
   </Feature>
+
+  <section id="also" class="also-sec wrap" aria-labelledby="also-h">
+    <div class="head" data-reveal>
+      <h2 id="also-h">And the smaller things.</h2>
+      <p>Everything here is optional, and says so where it matters.</p>
+    </div>
+    <div data-reveal style="--i: 1"><Also /></div>
+    <a class="proof" href="/features">See every feature</a>
+  </section>
 
   <section id="privacy" class="dark-band" aria-labelledby="privacy-h">
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap dark-inner">
       <div class="head" data-reveal>
         <h2 id="privacy-h">Your audio never leaves the room.</h2>
-        <p>Your calls are recorded and written down on your own computer. Choose an AI that runs locally and nothing leaves at all.</p>
+        <p>Your calls are recorded and written down on your own computer. Text leaves only when you choose, to the service you pick, and you see it first. With the built-in AI or a local one, nothing leaves at all.</p>
       </div>
       <div data-reveal style="--i: 1"><Output /></div>
       <a class="proof light" href="/privacy">Read the full privacy details</a>
@@ -86,7 +104,8 @@ const tools = ['Google Calendar', 'iCal feeds', 'Obsidian', 'Notion', 'Linear', 
   <section class="tools wrap" aria-labelledby="tools-h">
     <div class="head" data-reveal>
       <h2 id="tools-h">Your notes go where your work already lives.</h2>
-          </div>
+      <p>Undertalk reads from them, and writes only when you approve.</p>
+    </div>
     <ul class="pills" data-reveal style="--i: 1">{tools.map((t) => <li>{t}</li>)}</ul>
   </section>
 
@@ -96,7 +115,7 @@ const tools = ['Google Calendar', 'iCal feeds', 'Obsidian', 'Notion', 'Linear', 
         <h2 id="open-h">Don’t take our word for it. Read the code.</h2>
         <p>Undertalk is free and open source. Anyone can check that it does exactly what this page says.</p>
         <div class="row">
-          <a class="btn btn-dark" href={links.github} rel="noopener">View the source <Icon name="external" /></a>
+          <a class="btn" href={links.github} rel="noopener">View the source <Icon name="external" /></a>
           <a class="btn" href="/changelog">Release notes</a>
         </div>
       </div>
@@ -207,6 +226,25 @@ const tools = ['Google Calendar', 'iCal feeds', 'Obsidian', 'Notion', 'Linear', 
   .proof.light {
     justify-self: center;
     color: var(--ink-2);
+  }
+
+  /* Also: the smaller things. */
+  .also-sec {
+    display: grid;
+    gap: 32px;
+    justify-items: center;
+    padding-block: clamp(32px, 5vw, 64px);
+  }
+
+  .also-sec .head {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .also-sec > div:not(.head) {
+    width: 100%;
   }
 
   /* Tools: pills, typeset, no logo wall. */

@@ -1,4 +1,4 @@
-/* Undertalk tokens: silver and near-black, with the app's violet used only as light. */
+/* Undertalk tokens: silver and near-black, with the app's violet for the one main action and as the light of a voice. */
 
 :root {
   color-scheme: light;
@@ -13,13 +13,17 @@
   --ink-2: #3a3a44;
   --muted: #62626e;
 
-  /* The voice: the app's violet, as glow and live state only. */
+  /* The app's violet: the one main action, where you are, and the light of a voice. */
   --accent: #6450cb;
   --accent-2: #8a7af0;
   --accent-3: #b3a8ff;
   --accent-ink: #ffffff;
   --accent-soft: #efecff;
   --accent-line: #d9d2ff;
+  --primary: #6450cb;
+  --primary-hover: #5541bd;
+  --voice-soft: #efecff;
+  --accent-text: #5541bd;
 
   --ok: #15803d;
   --void: #c92a30;
@@ -41,9 +45,9 @@
   --mono: 'Geist Mono Variable', ui-monospace, monospace;
 
   --r-sm: 10px;
-  --r: 16px;
-  --r-lg: 24px;
-  --r-xl: 32px;
+  --r: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
   --pill: 999px;
 
   --gutter: 20px;
@@ -51,7 +55,7 @@
   --header-h: 76px;
 
   --shadow-1: 0 1px 2px rgb(12 12 16 / 0.04), 0 4px 14px rgb(12 12 16 / 0.04);
-  --shadow-2: 0 2px 6px rgb(12 12 16 / 0.04), 0 18px 48px rgb(12 12 16 / 0.08);
+  --shadow-2: 0 2px 6px rgb(12 12 16 / 0.04), 0 18px 48px rgb(12 12 16 / 0.12);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-step: cubic-bezier(0.2, 0, 0, 1);

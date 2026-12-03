@@ -24,13 +24,25 @@ const rows = [
   },
   {
     what: 'Text for summaries and answers',
-    where: 'Goes only to the AI you choose. With a local one, nowhere.',
+    where: 'Goes only to the AI you choose. With the built-in AI or a local one, nowhere.',
     state: 'choice',
     proof: links.readmeQuickStart,
   },
+  {
+    what: 'Web searches for a meeting brief',
+    where: 'Only when you click. You see the exact searches first.',
+    state: 'choice',
+    proof: links.readmePrivacy,
+  },
+  {
+    what: 'Writing back to Slack, Notion or Obsidian',
+    where: 'Only what you approve, one item at a time.',
+    state: 'choice',
+    proof: links.readmePrivacy,
+  },
 ];
 
-const voids = ['Cloud upload', 'Account', 'A bot in your Zoom, Meet or Teams call', 'Usage tracking'];
+const voids = ['Cloud upload', 'Sign-up or cloud account', 'A bot in your Zoom, Meet or Teams call', 'Usage tracking'];
 ---
 
 <div class="output">

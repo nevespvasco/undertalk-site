@@ -103,8 +103,8 @@ const nav = [
   }
 
   .nav a[aria-current='page'] {
-    color: var(--ink);
-    background: var(--panel);
+    color: var(--accent-text);
+    background: var(--voice-soft);
   }
 
   .end {
@@ -161,9 +161,13 @@ const nav = [
     font-weight: 500;
   }
 
-  .menu nav a:hover,
-  .menu nav a[aria-current='page'] {
+  .menu nav a:hover {
     background: var(--panel);
+  }
+
+  .menu nav a[aria-current='page'] {
+    color: var(--accent-text);
+    background: var(--voice-soft);
   }
 
   /* Small phones: the symbol carries the brand, the bar keeps the action. */

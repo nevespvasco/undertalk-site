@@ -80,7 +80,7 @@ const systems: System[] = [
             <div class="choices">
               {s.choices.map((c, i) => (
                 <a
-                  class:list={['btn', { 'btn-dark': i === 0 }]}
+                  class:list={['btn', { 'btn-primary': i === 0 }]}
                   href={c.asset?.url ?? fallback}
                   rel="noopener"
                 >
