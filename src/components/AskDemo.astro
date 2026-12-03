@@ -1,12 +1,13 @@
 ---
-// Ask across meetings: the answer cites lines, and the citations jump to
-// those lines in the transcript on this page.
+// Ask across meetings and notes: the question, an answer that cites lines
+// (the citations jump to those lines in the transcript on this page), and the
+// app's one bar at the bottom: it finds as you type, and Enter asks the AI.
+import Icon from './Icon.astro';
 ---
 
 <figure class="ask">
   <div class="q">
     <p>What did we agree with Marta about the fee cap, and who owes what?</p>
-    <span class="kbd" aria-hidden="true">Enter</span>
   </div>
   <div class="a">
     <p>
@@ -25,6 +26,11 @@
       <li>Obsidian · Clients/Fee review.md</li>
     </ol>
   </div>
+  <div class="bar" aria-hidden="true">
+    <Icon name="search" />
+    <span class="placeholder">Search or ask anything…</span>
+    <span class="kbd">Enter</span>
+  </div>
 </figure>
 
 <style>
@@ -35,19 +41,39 @@
   }
 
   .q {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    padding: 16px 18px;
-    background: var(--surface);
-    border-radius: var(--pill);
-    box-shadow: 0 0 0 1px var(--line), var(--shadow-2);
+    justify-self: end;
+    max-width: 92%;
+    padding: 14px 20px;
+    background: var(--panel);
+    border-radius: var(--r-lg) var(--r-lg) 6px var(--r-lg);
+    box-shadow: 0 0 0 1px var(--line);
   }
 
   .q p {
-    flex: 1;
     font-size: 1.05rem;
     color: var(--ink);
+  }
+
+  .bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--surface);
+    border-radius: var(--pill);
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-2);
+    color: var(--muted);
+  }
+
+  .bar :global(svg) {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  .placeholder {
+    flex: 1;
+    font-size: 1.02rem;
   }
 
   .kbd {

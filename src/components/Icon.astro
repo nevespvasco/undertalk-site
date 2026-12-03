@@ -1,7 +1,7 @@
 ---
 // Authored icons: one 24px grid, 1.75 stroke, round caps.
 interface Props {
-  name: 'download' | 'arrow' | 'external' | 'check' | 'menu' | 'replay';
+  name: 'download' | 'arrow' | 'external' | 'check' | 'menu' | 'replay' | 'search';
   label?: string;
 }
 const { name, label } = Astro.props;
@@ -12,6 +12,7 @@ const paths: Record<Props['name'], string> = {
   check: 'm5 12.5 4.5 4.5L19 7.5',
   menu: 'M4 7h16M4 12h16M4 17h16',
   replay: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4',
+  search: 'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM16 16l4 4',
 };
 ---
 
